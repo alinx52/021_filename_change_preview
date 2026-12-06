@@ -129,40 +129,46 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Melihat pratinjau perubahan nama file massal (awalan, akhiran, cari/ganti) dan mendeteksi duplikat sebelum diterapkan.';
+      'Menampilkan bagaimana daftar nama file akan terlihat setelah cari dan ganti, penambahan awalan dan akhiran, serta menandai nama usulan yang akan menjadi sama, tanpa membuka, mengganti nama, atau mengakses file apa pun.';
 
   @override
   String get helpHowToUseTitle => 'Cara Penggunaan';
 
   @override
   String get helpHowToUseContent =>
-      'Tempel nama file asli (satu per baris). Atur awalan, akhiran, atau penggantian teks untuk melihat hasil seketika.';
+      '1. Ketik atau tempel nama di Nama file saat ini, satu per baris. Baris kosong diabaikan dan spasi di awal serta akhir dihapus.\n2. Isi seperlunya Teks yang dicari, Ganti dengan, Awalan, dan Akhiran. Pencarian membedakan huruf besar dan kecil; kosongkan untuk hanya menambahkan awalan atau akhiran.\n3. Saat Terapkan hanya pada nama tanpa ekstensi aktif, ekstensi setelah titik terakhir tidak berubah; matikan untuk mengubah seluruh nama.\n4. Ketuk Pratinjau perubahan. Hapus masukan mengosongkan semua kolom dan menghapus pratinjau.';
 
   @override
   String get helpReadingResultsTitle => 'Membaca Hasil';
 
   @override
   String get helpReadingResultsContent =>
-      'Menampilkan nama file asli dan hasil perubahan secara berdampingan, serta menandai nama yang duplikat.';
+      'Diubah, Tidak diubah, dan Duplikat merangkum daftar. Setiap baris menampilkan nomornya, nama asli, dan setelah panah, nama usulan. Aturan dijalankan dengan urutan ini: setiap kemunculan teks yang dicari diganti, lalu awalan ditambahkan, kemudian akhiran. Jika nama usulan persis sama, masing-masing ditandai dengan Nama usulan sama pada baris beserta nomor barisnya.';
 
   @override
   String get helpExampleTitle => 'Contoh';
 
   @override
   String get helpExampleContent =>
-      'Asli:\nphoto_1.jpg\nphoto_2.jpg\nAturan: Awalan \"2026_\" & ganti \"_\" jadi \"-\"\nHasil: 2026_photo-1.jpg, 2026_photo-2.jpg (0 konflik).';
+      'Nama file saat ini: photo 1.jpg, photo 2.jpg, photo 3.jpg\nTeks yang dicari: photo · Ganti dengan: trip · Akhiran: _web · Terapkan hanya pada nama tanpa ekstensi: aktif\ntrip 1_web.jpg\ntrip 2_web.jpg\ntrip 3_web.jpg\nDiubah: 3 · Tidak diubah: 0 · Duplikat: 0';
 
   @override
   String get helpLimitsTitle => 'Validasi & Batasan';
 
   @override
   String get helpLimitsContent =>
-      'Hanya simulator teks. Tidak mengakses penyimpanan perangkat dan tidak mengubah nama file fisik pada memori.';
+      'Masukkan 1 hingga 500 nama file dan tidak lebih dari 50.000 karakter, dan tetapkan setidaknya satu aturan: teks yang dicari yang berbeda dari Ganti dengan, awalan, atau akhiran. Nama dan aturan tidak boleh berisi karakter kontrol, /, atau \\. Aturan tidak boleh menghasilkan nama kosong atau nama lebih dari 255 karakter Unicode. Dalam mode nama tanpa ekstensi, titik yang menjadi karakter pertama atau terakhir tidak dianggap pemisah ekstensi. Duplikat adalah kecocokan persis yang membedakan huruf besar dan kecil; aplikasi tidak memeriksa aturan nama file sistem operasi mana pun. Setelah galat, pratinjau valid terakhir tetap ada di layar.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Data Lokal & Iklan';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Nama file diproses murni di memori perangkat tanpa penyimpanan atau unggahan. Spanduk AdMob ditampilkan di bawah.';
+      'Nama file dan aturan hanya ada di layar ini selama aplikasi terbuka. Aplikasi tidak pernah membaca, mengganti nama, atau menyimpan file, tidak membaca papan klip dengan sendirinya, tidak menyimpan riwayat, dan tidak memerlukan izin penyimpanan atau akun; tidak ada yang dikirim ke server. Spanduk AdMob standar di bagian bawah layar adalah satu-satunya bagian aplikasi yang menggunakan jaringan.';
+
+  @override
+  String get adPrivacyOptions => 'Opsi privasi iklan';
+
+  @override
+  String get adPrivacyError => 'Opsi privasi tidak tersedia. Coba lagi nanti.';
 }

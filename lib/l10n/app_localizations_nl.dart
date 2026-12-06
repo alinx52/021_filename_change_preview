@@ -129,40 +129,47 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Bekijkt vooraf batch-bestandsnaamwijzigingen (voorvoegsel, achtervoegsel, vervangen) en waarschuwt voor dubbele namen.';
+      'Toont hoe een lijst bestandsnamen eruit zou zien na zoeken en vervangen, een voorvoegsel en een achtervoegsel, en markeert voorgestelde namen die identiek zouden worden, zonder bestanden te openen, te hernoemen of op een andere manier te benaderen.';
 
   @override
   String get helpHowToUseTitle => 'Gebruiksaanwijzing';
 
   @override
   String get helpHowToUseContent =>
-      'Plak originele bestandsnamen (één per regel). Stel voorvoegsels, achtervoegsels of vervangingen in voor een directe weergave.';
+      '1. Typ of plak de namen in Huidige bestandsnamen, één per regel. Lege regels worden genegeerd en spaties aan begin en eind verwijderd.\n2. Vul naar wens Tekst zoeken, Vervangen door, Voorvoegsel en Achtervoegsel in. Zoeken is hoofdlettergevoelig; laat het leeg om alleen een voor- of achtervoegsel toe te voegen.\n3. Met Alleen toepassen op naam zonder extensie aan blijft de extensie na de laatste punt ongewijzigd; zet het uit om de hele naam te wijzigen.\n4. Tik op Wijzigingen bekijken. Invoer wissen maakt alle velden leeg en verwijdert het voorbeeld.';
 
   @override
   String get helpReadingResultsTitle => 'Resultaten aflezen';
 
   @override
   String get helpReadingResultsContent =>
-      'Toont originele en gewijzigde namen naast elkaar, telt het aantal wijzigingen en markeert dubbele namen.';
+      'Gewijzigd, Ongewijzigd en Dubbele namen vatten de lijst samen. Elke rij toont het rijnummer, de oorspronkelijke naam en na de pijl de voorgestelde naam. De regels worden in deze volgorde toegepast: elke keer dat de zoektekst voorkomt, wordt die vervangen, daarna komt het voorvoegsel en dan het achtervoegsel. Zijn voorgestelde namen precies gelijk, dan krijgt elk ervan Voorgestelde naam is dubbel in rijen met de rijnummers.';
 
   @override
   String get helpExampleTitle => 'Voorbeeld';
 
   @override
   String get helpExampleContent =>
-      'Origineel:\nphoto_1.jpg\nphoto_2.jpg\nRegel: Voorvoegsel \"2026_\" & Vervang \"_\" door \"-\"\nResultaat: 2026_photo-1.jpg, 2026_photo-2.jpg (0 conflicten).';
+      'Huidige bestandsnamen: photo 1.jpg, photo 2.jpg, photo 3.jpg\nTekst zoeken: photo · Vervangen door: trip · Achtervoegsel: _web · Alleen toepassen op naam zonder extensie: aan\ntrip 1_web.jpg\ntrip 2_web.jpg\ntrip 3_web.jpg\nGewijzigd: 3 · Ongewijzigd: 0 · Dubbele namen: 0';
 
   @override
   String get helpLimitsTitle => 'Validatie & Beperkingen';
 
   @override
   String get helpLimitsContent =>
-      'Uitsluitend tekstsimulator. Heeft geen toegang tot bestandsopslag en hernoemt geen daadwerkelijke bestanden.';
+      'Voer 1 tot 500 bestandsnamen en maximaal 50.000 tekens in, en stel minstens één regel in: een zoektekst die verschilt van Vervangen door, een voorvoegsel of een achtervoegsel. Namen en regels mogen geen besturingstekens, / of \\ bevatten. Een regel mag geen lege naam of een naam langer dan 255 Unicode-tekens opleveren. In de modus zonder extensie geldt een punt als eerste of laatste teken niet als scheidingsteken voor de extensie. Dubbele namen zijn exacte, hoofdlettergevoelige overeenkomsten; de app controleert de bestandsnaamregels van geen enkel besturingssysteem. Na een fout blijft het laatste geldige voorbeeld zichtbaar.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Lokale gegevens & Advertenties';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Bestandsnamen worden uitsluitend in het geheugen verwerkt zonder opslag of upload. Onderaan staat een AdMob-banner.';
+      'Bestandsnamen en regels staan alleen op dit scherm zolang de app geopend is. De app leest, hernoemt of bewaart nooit bestanden, leest het klembord niet uit zichzelf, houdt geen geschiedenis bij en heeft geen opslagtoestemming of account nodig; er wordt niets naar een server verzonden. De standaard AdMob-banner onderaan het scherm is het enige deel van de app dat het netwerk gebruikt.';
+
+  @override
+  String get adPrivacyOptions => 'Privacyopties voor advertenties';
+
+  @override
+  String get adPrivacyError =>
+      'De privacyopties zijn niet beschikbaar. Probeer het later opnieuw.';
 }

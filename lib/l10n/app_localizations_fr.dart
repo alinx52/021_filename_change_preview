@@ -130,40 +130,47 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Prévisualise le renommage en masse (préfixe, suffixe, remplacement) et signale les collisions de noms avant modification.';
+      'Montre à quoi ressemblerait une liste de noms de fichiers après un rechercher-remplacer, un préfixe et un suffixe, et signale les noms proposés qui deviendraient identiques, sans ouvrir, renommer ni accéder à aucun fichier.';
 
   @override
   String get helpHowToUseTitle => 'Mode d\'emploi';
 
   @override
   String get helpHowToUseContent =>
-      'Collez les noms d\'origine (un par ligne). Configurez préfixe, suffixe ou remplacement de texte pour voir le résultat en direct.';
+      '1. Saisissez ou collez les noms dans Noms de fichiers actuels, un par ligne. Les lignes vides sont ignorées et les espaces en début et fin sont supprimés.\n2. Remplissez au besoin Texte à rechercher, Remplacer par, Préfixe et Suffixe. La recherche respecte la casse ; laissez-la vide pour seulement ajouter un préfixe ou un suffixe.\n3. Avec Appliquer uniquement au nom sans extension activé, l\'extension après le dernier point reste inchangée ; désactivez-le pour modifier le nom entier.\n4. Touchez Prévisualiser. Effacer la saisie vide tous les champs et retire l\'aperçu.';
 
   @override
   String get helpReadingResultsTitle => 'Lecture des résultats';
 
   @override
   String get helpReadingResultsContent =>
-      'Affiche les noms avant/après côte à côte, compte les modifications et met en évidence les doublons en couleur d\'alerte.';
+      'Modifiés, Inchangés et Doublons résument la liste. Chaque ligne affiche son numéro, le nom d\'origine et, après la flèche, le nom proposé. Les règles s\'appliquent dans cet ordre : toutes les occurrences du texte recherché sont remplacées, puis le préfixe est ajouté, puis le suffixe. Lorsque des noms proposés sont strictement identiques, chacun est signalé par Nom proposé en double aux lignes suivi des numéros de ligne.';
 
   @override
   String get helpExampleTitle => 'Exemple';
 
   @override
   String get helpExampleContent =>
-      'Original :\nphoto_1.jpg\nphoto_2.jpg\nRègle : Préfixe \"2026_\" et remplacer \"_\" par \"-\"\nRésultat : 2026_photo-1.jpg, 2026_photo-2.jpg (0 collision).';
+      'Noms de fichiers actuels : photo 1.jpg, photo 2.jpg, photo 3.jpg\nTexte à rechercher : photo · Remplacer par : trip · Suffixe : _web · Appliquer uniquement au nom sans extension : activé\ntrip 1_web.jpg\ntrip 2_web.jpg\ntrip 3_web.jpg\nModifiés : 3 · Inchangés : 0 · Doublons : 0';
 
   @override
   String get helpLimitsTitle => 'Validations et limites';
 
   @override
   String get helpLimitsContent =>
-      'Simulateur de texte uniquement. N\'accède pas au système de fichiers et ne renomme aucun fichier réel.';
+      'Saisissez de 1 à 500 noms de fichiers et au plus 50 000 caractères, et définissez au moins une règle : un texte à rechercher différent de Remplacer par, un préfixe ou un suffixe. Les noms et règles ne peuvent pas contenir de caractères de contrôle, / ou \\. Une règle ne peut pas produire un nom vide ni un nom de plus de 255 caractères Unicode. En mode nom sans extension, un point placé en premier ou en dernier n\'est pas considéré comme séparateur d\'extension. Les doublons sont des correspondances exactes sensibles à la casse ; l\'application ne vérifie les règles de nommage d\'aucun système d\'exploitation. Après une erreur, le dernier aperçu valide reste à l\'écran.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Données locales et publicités';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Les noms de fichiers sont traités uniquement en mémoire sans téléversement. Une bannière AdMob est affichée en bas.';
+      'Les noms de fichiers et les règles restent sur cet écran uniquement pendant que l\'application est ouverte. L\'application ne lit, ne renomme ni n\'enregistre aucun fichier, ne lit pas le presse-papiers d\'elle-même, ne conserve aucun historique et ne demande ni autorisation de stockage ni compte ; rien n\'est envoyé à un serveur. La bannière AdMob standard en bas de l\'écran est la seule partie de l\'application qui utilise le réseau.';
+
+  @override
+  String get adPrivacyOptions => 'Confidentialité des publicités';
+
+  @override
+  String get adPrivacyError =>
+      'Les options de confidentialité sont indisponibles. Réessayez plus tard.';
 }

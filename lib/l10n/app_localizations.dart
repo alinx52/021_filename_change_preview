@@ -334,7 +334,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpProblemSolvedContent.
   ///
   /// In en, this message translates to:
-  /// **'Previews batch filename transformations (prefix, suffix, find/replace, numbering) offline and flags potential name collisions before making real changes.'**
+  /// **'Shows how a list of filenames would look after a find-and-replace, a prefix and a suffix, and flags proposed names that would be identical, without opening, renaming or otherwise accessing any files.'**
   String get helpProblemSolvedContent;
 
   /// No description provided for @helpHowToUseTitle.
@@ -346,7 +346,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpHowToUseContent.
   ///
   /// In en, this message translates to:
-  /// **'Paste original filenames (one per line). Configure prefix, suffix, text replacement, or case transforms to see the updated output instantly.'**
+  /// **'1. Type or paste names in Current filenames, one per line. Blank lines are ignored and surrounding spaces are trimmed.\n2. Fill in any of Find text, Replace with, Prefix and Suffix. Find text is case-sensitive; leave it blank to only add a prefix or suffix.\n3. Keep Apply to name stem only on to leave the extension after the last dot unchanged, or turn it off to change the whole name.\n4. Tap Preview changes. Clear input empties every field and removes the preview.'**
   String get helpHowToUseContent;
 
   /// No description provided for @helpReadingResultsTitle.
@@ -358,7 +358,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpReadingResultsContent.
   ///
   /// In en, this message translates to:
-  /// **'Shows side-by-side original and transformed filenames, counts total changed names, and highlights duplicated filenames in warning colors.'**
+  /// **'Changed, Unchanged and Collisions summarize the list. Each row shows its row number, the original name and, after the arrow, the proposed name. Rules run in this order: every occurrence of Find text is replaced, then Prefix is added, then Suffix. When proposed names are exactly the same, each of them is marked with Duplicate proposed name on rows followed by the row numbers.'**
   String get helpReadingResultsContent;
 
   /// No description provided for @helpExampleTitle.
@@ -370,7 +370,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpExampleContent.
   ///
   /// In en, this message translates to:
-  /// **'Original:\nphoto_1.jpg\nphoto_2.jpg\nRule: Prefix \"2026_\" & Replace \"_\" -> \"-\"\nResult: 2026_photo-1.jpg, 2026_photo-2.jpg (0 collisions).'**
+  /// **'Current filenames: photo 1.jpg, photo 2.jpg, photo 3.jpg\nFind text: photo · Replace with: trip · Suffix: _web · Apply to name stem only: on\ntrip 1_web.jpg\ntrip 2_web.jpg\ntrip 3_web.jpg\nChanged: 3 · Unchanged: 0 · Collisions: 0'**
   String get helpExampleContent;
 
   /// No description provided for @helpLimitsTitle.
@@ -382,7 +382,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpLimitsContent.
   ///
   /// In en, this message translates to:
-  /// **'Text string simulator only. Does not access the device file system, read storage permissions, or physically rename files on disk.'**
+  /// **'Enter 1 to 500 filenames and no more than 50,000 characters, and set at least one rule: a Find text that differs from Replace with, a Prefix or a Suffix. Names and rules cannot contain control characters, / or \\. A rule cannot produce an empty name or a name longer than 255 Unicode characters. In stem-only mode, a dot that is the first or last character is not treated as an extension separator. Collisions are exact, case-sensitive matches; the app does not check any operating system\'s filename rules. After an error, the last valid preview stays on screen.'**
   String get helpLimitsContent;
 
   /// No description provided for @helpDataAndPrivacyTitle.
@@ -394,8 +394,20 @@ abstract class AppLocalizations {
   /// No description provided for @helpDataAndPrivacyContent.
   ///
   /// In en, this message translates to:
-  /// **'Filenames are parsed purely in-memory on your device without storage access or uploads. A standard AdMob banner is displayed below.'**
+  /// **'Filenames and rules stay on this screen only while the app is open. The app never reads, renames or saves files, does not read the clipboard on its own, keeps no history and needs no storage permission or account; nothing is sent to a server. A standard AdMob banner at the bottom of the screen is the only part of the app that uses the network.'**
   String get helpDataAndPrivacyContent;
+
+  /// No description provided for @adPrivacyOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad privacy options'**
+  String get adPrivacyOptions;
+
+  /// No description provided for @adPrivacyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy options are unavailable. Please try again later.'**
+  String get adPrivacyError;
 }
 
 class _AppLocalizationsDelegate

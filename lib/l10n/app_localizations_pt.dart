@@ -129,42 +129,49 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Visualiza alterações em lote de nomes de arquivos (prefixo, sufixo, substituição) e alerta sobre conflitos de nomes.';
+      'Mostra como uma lista de nomes de arquivo ficaria após localizar e substituir, adicionar um prefixo e um sufixo, e marca os nomes propostos que ficariam idênticos, sem abrir, renomear nem acessar nenhum arquivo.';
 
   @override
   String get helpHowToUseTitle => 'Como usar';
 
   @override
   String get helpHowToUseContent =>
-      'Cole os nomes originais (um por linha). Configure prefixo, sufixo ou substituição para ver o resultado em tempo real.';
+      '1. Digite ou cole os nomes em Nomes de arquivo atuais, um por linha. Linhas em branco são ignoradas e os espaços nas pontas são removidos.\n2. Preencha o que precisar entre Texto a localizar, Substituir por, Prefixo e Sufixo. A busca diferencia maiúsculas de minúsculas; deixe-a vazia para apenas adicionar prefixo ou sufixo.\n3. Com Aplicar somente ao nome sem extensão ativado, a extensão após o último ponto não muda; desative para alterar o nome inteiro.\n4. Toque em Visualizar alterações. Limpar entrada esvazia todos os campos e remove a prévia.';
 
   @override
   String get helpReadingResultsTitle => 'Leitura dos resultados';
 
   @override
   String get helpReadingResultsContent =>
-      'Exibe os nomes originais e alterados lado a lado, conta as alterações e destaca nomes duplicados com alertas.';
+      'Alterados, Inalterados e Duplicatas resumem a lista. Cada linha mostra seu número, o nome original e, depois da seta, o nome proposto. As regras são aplicadas nesta ordem: todas as ocorrências do texto a localizar são substituídas, depois o prefixo é adicionado e, por fim, o sufixo. Quando nomes propostos são exatamente iguais, cada um é marcado com Nome proposto duplicado nas linhas e os números das linhas.';
 
   @override
   String get helpExampleTitle => 'Exemplo';
 
   @override
   String get helpExampleContent =>
-      'Original:\nphoto_1.jpg\nphoto_2.jpg\nRegra: Prefixo \"2026_\" e trocar \"_\" por \"-\"\nResultado: 2026_photo-1.jpg, 2026_photo-2.jpg (0 colisões).';
+      'Nomes de arquivo atuais: photo 1.jpg, photo 2.jpg, photo 3.jpg\nTexto a localizar: photo · Substituir por: trip · Sufixo: _web · Aplicar somente ao nome sem extensão: ativado\ntrip 1_web.jpg\ntrip 2_web.jpg\ntrip 3_web.jpg\nAlterados: 3 · Inalterados: 0 · Duplicatas: 0';
 
   @override
   String get helpLimitsTitle => 'Validação e limites';
 
   @override
   String get helpLimitsContent =>
-      'Simulador de texto. Não acessa o armazenamento do aparelho nem renomeia arquivos reais no disco.';
+      'Digite de 1 a 500 nomes de arquivo e no máximo 50.000 caracteres, e defina pelo menos uma regra: um texto a localizar diferente de Substituir por, um prefixo ou um sufixo. Nomes e regras não podem conter caracteres de controle, / ou \\. Uma regra não pode gerar um nome vazio nem um nome com mais de 255 caracteres Unicode. No modo somente nome, um ponto que seja o primeiro ou o último caractere não é tratado como separador de extensão. Duplicatas são correspondências exatas que diferenciam maiúsculas de minúsculas; o app não verifica as regras de nomes de nenhum sistema operacional. Após um erro, a última prévia válida continua na tela.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Dados locais e anúncios';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Os nomes de arquivos são processados na memória sem envio ou armazenamento. Um banner do AdMob é exibido abaixo.';
+      'Os nomes de arquivo e as regras ficam nesta tela apenas enquanto o app está aberto. O app nunca lê, renomeia nem salva arquivos, não lê a área de transferência por conta própria, não guarda histórico e não precisa de permissão de armazenamento nem de conta; nada é enviado a um servidor. O banner padrão do AdMob na parte inferior da tela é a única parte do app que usa a rede.';
+
+  @override
+  String get adPrivacyOptions => 'Privacidade dos anúncios';
+
+  @override
+  String get adPrivacyError =>
+      'As opções de privacidade estão indisponíveis. Tente novamente mais tarde.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -291,40 +298,47 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get helpProblemSolvedContent =>
-      'Visualiza alterações em lote de nomes de arquivos (prefixo, sufixo, substituição) e alerta sobre conflitos de nomes.';
+      'Mostra como uma lista de nomes de arquivo ficaria após localizar e substituir, adicionar um prefixo e um sufixo, e marca os nomes propostos que ficariam idênticos, sem abrir, renomear nem acessar nenhum arquivo.';
 
   @override
   String get helpHowToUseTitle => 'Como usar';
 
   @override
   String get helpHowToUseContent =>
-      'Cole os nomes originais (um por linha). Configure prefixo, sufixo ou substituição para ver o resultado em tempo real.';
+      '1. Digite ou cole os nomes em Nomes de arquivo atuais, um por linha. Linhas em branco são ignoradas e os espaços nas pontas são removidos.\n2. Preencha o que precisar entre Texto a localizar, Substituir por, Prefixo e Sufixo. A busca diferencia maiúsculas de minúsculas; deixe-a vazia para apenas adicionar prefixo ou sufixo.\n3. Com Aplicar somente ao nome sem extensão ativado, a extensão após o último ponto não muda; desative para alterar o nome inteiro.\n4. Toque em Visualizar alterações. Limpar entrada esvazia todos os campos e remove a prévia.';
 
   @override
   String get helpReadingResultsTitle => 'Leitura dos resultados';
 
   @override
   String get helpReadingResultsContent =>
-      'Exibe os nomes originais e alterados lado a lado, conta as alterações e destaca nomes duplicados com alertas.';
+      'Alterados, Inalterados e Duplicatas resumem a lista. Cada linha mostra seu número, o nome original e, depois da seta, o nome proposto. As regras são aplicadas nesta ordem: todas as ocorrências do texto a localizar são substituídas, depois o prefixo é adicionado e, por fim, o sufixo. Quando nomes propostos são exatamente iguais, cada um é marcado com Nome proposto duplicado nas linhas e os números das linhas.';
 
   @override
   String get helpExampleTitle => 'Exemplo';
 
   @override
   String get helpExampleContent =>
-      'Original:\nphoto_1.jpg\nphoto_2.jpg\nRegra: Prefixo \"2026_\" e trocar \"_\" por \"-\"\nResultado: 2026_photo-1.jpg, 2026_photo-2.jpg (0 colisões).';
+      'Nomes de arquivo atuais: photo 1.jpg, photo 2.jpg, photo 3.jpg\nTexto a localizar: photo · Substituir por: trip · Sufixo: _web · Aplicar somente ao nome sem extensão: ativado\ntrip 1_web.jpg\ntrip 2_web.jpg\ntrip 3_web.jpg\nAlterados: 3 · Inalterados: 0 · Duplicatas: 0';
 
   @override
   String get helpLimitsTitle => 'Validação e limites';
 
   @override
   String get helpLimitsContent =>
-      'Simulador de texto. Não acessa o armazenamento do aparelho nem renomeia arquivos reais no disco.';
+      'Digite de 1 a 500 nomes de arquivo e no máximo 50.000 caracteres, e defina pelo menos uma regra: um texto a localizar diferente de Substituir por, um prefixo ou um sufixo. Nomes e regras não podem conter caracteres de controle, / ou \\. Uma regra não pode gerar um nome vazio nem um nome com mais de 255 caracteres Unicode. No modo somente nome, um ponto que seja o primeiro ou o último caractere não é tratado como separador de extensão. Duplicatas são correspondências exatas que diferenciam maiúsculas de minúsculas; o app não verifica as regras de nomes de nenhum sistema operacional. Após um erro, a última prévia válida continua na tela.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Dados locais e anúncios';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Os nomes de arquivos são processados na memória sem envio ou armazenamento. Um banner do AdMob é exibido abaixo.';
+      'Os nomes de arquivo e as regras ficam nesta tela apenas enquanto o app está aberto. O app nunca lê, renomeia nem salva arquivos, não lê a área de transferência por conta própria, não guarda histórico e não precisa de permissão de armazenamento nem de conta; nada é enviado a um servidor. O banner padrão do AdMob na parte inferior da tela é a única parte do app que usa a rede.';
+
+  @override
+  String get adPrivacyOptions => 'Privacidade dos anúncios';
+
+  @override
+  String get adPrivacyError =>
+      'As opções de privacidade estão indisponíveis. Tente novamente mais tarde.';
 }

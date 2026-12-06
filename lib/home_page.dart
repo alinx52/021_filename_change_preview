@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'help_page.dart';
 
 import 'package:flutter/material.dart';
@@ -10,6 +11,21 @@ import 'app_language_menu.dart';
 import 'design_system.dart';
 import 'filename_preview.dart';
 import 'l10n/app_localizations.dart';
+
+/// Filenames and rules are technical text: lay them out left-to-right so
+/// dots, digits and separators never reorder, while keeping them aligned with
+/// the page's reading edge on RTL layouts.
+TextAlign _technicalAlign(BuildContext context) =>
+    Directionality.of(context) == TextDirection.rtl
+    ? TextAlign.right
+    : TextAlign.left;
+
+/// Isolates a technical value (such as the row list `1, 2`) inside a
+/// translated sentence on RTL pages so its numbers keep their order.
+String _ltrValue(BuildContext context, String value) =>
+    Directionality.of(context) == TextDirection.rtl
+    ? '\u2066$value\u2069'
+    : value;
 
 class HomePage extends StatefulWidget {
   const HomePage({
@@ -169,6 +185,8 @@ class _HomePageState extends State<HomePage> {
             TextField(
               key: const ValueKey('filenames-input'),
               controller: _filenamesController,
+              textDirection: TextDirection.ltr,
+              textAlign: _technicalAlign(context),
               minLines: 3,
               maxLines: 4,
               decoration: InputDecoration(
@@ -280,6 +298,8 @@ class _RuleField extends StatelessWidget {
     return TextField(
       key: fieldKey,
       controller: controller,
+      textDirection: TextDirection.ltr,
+      textAlign: _technicalAlign(context),
       decoration: InputDecoration(labelText: label),
     );
   }
@@ -334,7 +354,11 @@ class _PreviewResults extends StatelessWidget {
                           ?.copyWith(color: colors.onSurfaceVariant),
                     ),
                     const SizedBox(height: 4),
-                    Text(change.original),
+                    Text(
+                      change.original,
+                      textDirection: TextDirection.ltr,
+                      textAlign: _technicalAlign(context),
+                    ),
                     Row(
                       children: [
                         Icon(
@@ -346,6 +370,8 @@ class _PreviewResults extends StatelessWidget {
                         Expanded(
                           child: Text(
                             change.proposed,
+                            textDirection: TextDirection.ltr,
+                            textAlign: _technicalAlign(context),
                             style: const TextStyle(fontWeight: FontWeight.w600),
                           ),
                         ),
@@ -364,7 +390,10 @@ class _PreviewResults extends StatelessWidget {
                           Expanded(
                             child: Text(
                               l10n.duplicateRows(
-                                change.collisionRows.join(', '),
+                                _ltrValue(
+                                  context,
+                                  change.collisionRows.join(', '),
+                                ),
                               ),
                               style: TextStyle(color: colors.error),
                             ),

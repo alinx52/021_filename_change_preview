@@ -123,42 +123,48 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      '在实际修改磁盘文件之前，离线预览批量文件名添加前缀、后缀、替换文本或编号后的效果，提前发现重名冲突。';
+      '显示一组文件名在查找替换、添加前缀和后缀后的样子，并标出会变得完全相同的拟用文件名；不会打开、重命名或以其他方式访问任何文件。';
 
   @override
   String get helpHowToUseTitle => '使用方法';
 
   @override
   String get helpHowToUseContent =>
-      '每行输入一个原始文件名。配置前缀、后缀、查找和替换内容或大小写转换，即可实时查看预览。';
+      '1. 在“当前文件名”中每行输入或粘贴一个名称。空行会被忽略，首尾空格会被去除。\n2. 按需填写“查找文本”“替换为”“前缀”和“后缀”。查找区分大小写；留空则只添加前缀或后缀。\n3. 开启“仅应用于文件名主体”时，最后一个点之后的扩展名保持不变；关闭则修改整个名称。\n4. 点按“预览更改”。“清除输入”会清空所有字段和预览。';
 
   @override
   String get helpReadingResultsTitle => '查看结果';
 
   @override
   String get helpReadingResultsContent =>
-      '左右并排对比原始与修改后的文件名，统计受影响数量，并在发生重名冲突时以醒目警告颜色标出。';
+      '“已更改”“未更改”和“重复”汇总整个列表。每一行显示行号、原始名称，以及箭头后的拟用文件名。规则的执行顺序是：先替换所有查找文本，再添加前缀，最后添加后缀。拟用文件名完全相同时，每个相关行都会标出重复的行号。';
 
   @override
   String get helpExampleTitle => '示例';
 
   @override
   String get helpExampleContent =>
-      '原始:\nphoto_1.jpg\nphoto_2.jpg\n规则: 添加前缀 \"2026_\" 并将 \"_\" 替换为 \"-\"\n结果: 2026_photo-1.jpg, 2026_photo-2.jpg (0项冲突)。';
+      '当前文件名：photo 1.jpg, photo 2.jpg, photo 3.jpg\n查找文本：photo · 替换为：trip · 后缀：_web · 仅应用于文件名主体：开启\ntrip 1_web.jpg\ntrip 2_web.jpg\ntrip 3_web.jpg\n已更改：3 · 未更改：0 · 重复：0';
 
   @override
   String get helpLimitsTitle => '验证与限制';
 
   @override
   String get helpLimitsContent =>
-      '仅为纯文本字符串模拟工具。不申请设备存储权限，不访问本地文件系统，不实际重命名磁盘上的真实文件。';
+      '请输入 1 到 500 个文件名，总计不超过 50,000 个字符，并至少设置一项规则：与“替换为”不同的“查找文本”、前缀或后缀。名称和规则不能包含控制字符、/ 或 \\。规则不能生成空名称或超过 255 个 Unicode 字符的名称。仅应用于主体时，位于开头或结尾的点不视为扩展名分隔符。重复按区分大小写的完全一致判断，应用不检查任何操作系统的文件名规则。出错后，上一次有效预览仍保留在屏幕上。';
 
   @override
   String get helpDataAndPrivacyTitle => '本地数据与广告';
 
   @override
   String get helpDataAndPrivacyContent =>
-      '所有文件名仅在内存中处理，绝不上传或存储。屏幕下方展示标准Google AdMob横幅广告。';
+      '文件名和规则只在应用打开期间保留在此屏幕上。应用不会读取、重命名或保存文件，不会自动读取剪贴板，不保留历史记录，也不需要存储权限或账户；不会向服务器发送任何内容。屏幕底部的标准 AdMob 横幅广告是应用中唯一使用网络的部分。';
+
+  @override
+  String get adPrivacyOptions => '广告隐私选项';
+
+  @override
+  String get adPrivacyError => '暂时无法打开隐私选项，请稍后重试。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -279,42 +285,48 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get helpProblemSolvedContent =>
-      '在实际修改磁盘文件之前，离线预览批量文件名添加前缀、后缀、替换文本或编号后的效果，提前发现重名冲突。';
+      '显示一组文件名在查找替换、添加前缀和后缀后的样子，并标出会变得完全相同的拟用文件名；不会打开、重命名或以其他方式访问任何文件。';
 
   @override
   String get helpHowToUseTitle => '使用方法';
 
   @override
   String get helpHowToUseContent =>
-      '每行输入一个原始文件名。配置前缀、后缀、查找和替换内容或大小写转换，即可实时查看预览。';
+      '1. 在“当前文件名”中每行输入或粘贴一个名称。空行会被忽略，首尾空格会被去除。\n2. 按需填写“查找文本”“替换为”“前缀”和“后缀”。查找区分大小写；留空则只添加前缀或后缀。\n3. 开启“仅应用于文件名主体”时，最后一个点之后的扩展名保持不变；关闭则修改整个名称。\n4. 点按“预览更改”。“清除输入”会清空所有字段和预览。';
 
   @override
   String get helpReadingResultsTitle => '查看结果';
 
   @override
   String get helpReadingResultsContent =>
-      '左右并排对比原始与修改后的文件名，统计受影响数量，并在发生重名冲突时以醒目警告颜色标出。';
+      '“已更改”“未更改”和“重复”汇总整个列表。每一行显示行号、原始名称，以及箭头后的拟用文件名。规则的执行顺序是：先替换所有查找文本，再添加前缀，最后添加后缀。拟用文件名完全相同时，每个相关行都会标出重复的行号。';
 
   @override
   String get helpExampleTitle => '示例';
 
   @override
   String get helpExampleContent =>
-      '原始:\nphoto_1.jpg\nphoto_2.jpg\n规则: 添加前缀 \"2026_\" 并将 \"_\" 替换为 \"-\"\n结果: 2026_photo-1.jpg, 2026_photo-2.jpg (0项冲突)。';
+      '当前文件名：photo 1.jpg, photo 2.jpg, photo 3.jpg\n查找文本：photo · 替换为：trip · 后缀：_web · 仅应用于文件名主体：开启\ntrip 1_web.jpg\ntrip 2_web.jpg\ntrip 3_web.jpg\n已更改：3 · 未更改：0 · 重复：0';
 
   @override
   String get helpLimitsTitle => '验证与限制';
 
   @override
   String get helpLimitsContent =>
-      '仅为纯文本字符串模拟工具。不申请设备存储权限，不访问本地文件系统，不实际重命名磁盘上的真实文件。';
+      '请输入 1 到 500 个文件名，总计不超过 50,000 个字符，并至少设置一项规则：与“替换为”不同的“查找文本”、前缀或后缀。名称和规则不能包含控制字符、/ 或 \\。规则不能生成空名称或超过 255 个 Unicode 字符的名称。仅应用于主体时，位于开头或结尾的点不视为扩展名分隔符。重复按区分大小写的完全一致判断，应用不检查任何操作系统的文件名规则。出错后，上一次有效预览仍保留在屏幕上。';
 
   @override
   String get helpDataAndPrivacyTitle => '本地数据与广告';
 
   @override
   String get helpDataAndPrivacyContent =>
-      '所有文件名仅在内存中处理，绝不上传或存储。屏幕下方展示标准Google AdMob横幅广告。';
+      '文件名和规则只在应用打开期间保留在此屏幕上。应用不会读取、重命名或保存文件，不会自动读取剪贴板，不保留历史记录，也不需要存储权限或账户；不会向服务器发送任何内容。屏幕底部的标准 AdMob 横幅广告是应用中唯一使用网络的部分。';
+
+  @override
+  String get adPrivacyOptions => '广告隐私选项';
+
+  @override
+  String get adPrivacyError => '暂时无法打开隐私选项，请稍后重试。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -435,38 +447,46 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get helpProblemSolvedContent =>
-      '在實際修改檔案前，離線預覽批次檔名新增前綴、後綴、尋找取代或編號後的結果，提前揪出命名衝突。';
+      '顯示一組檔名在尋找取代、加上前綴和後綴後的樣子，並標出會變得完全相同的建議檔名；不會開啟、重新命名或以其他方式存取任何檔案。';
 
   @override
   String get helpHowToUseTitle => '使用方法';
 
   @override
-  String get helpHowToUseContent => '逐行輸入原始檔名。設定欲新增的前綴、後綴、尋找與取代文字，即可即時查看預覽結果。';
+  String get helpHowToUseContent =>
+      '1. 在「目前檔名」中每行輸入或貼上一個名稱。空白行會被忽略，前後空格會被移除。\n2. 視需要填寫「尋找文字」「取代為」「前綴」和「後綴」。尋找會區分大小寫；留空則只加上前綴或後綴。\n3. 開啟「僅套用至檔名主體」時，最後一個點之後的副檔名保持不變；關閉則修改整個名稱。\n4. 輕觸「預覽變更」。「清除輸入」會清空所有欄位和預覽。';
 
   @override
   String get helpReadingResultsTitle => '查看結果';
 
   @override
   String get helpReadingResultsContent =>
-      '並列對比修改前後的檔名，統計變更數量，並在產生重複檔名時以顯眼顏色標記警示。';
+      '「已變更」「未變更」和「重複」彙總整份清單。每一行顯示行號、原始名稱，以及箭頭後的建議檔名。規則的執行順序是：先取代所有尋找文字，再加上前綴，最後加上後綴。建議檔名完全相同時，每個相關行都會標示重複的行號。';
 
   @override
   String get helpExampleTitle => '範例';
 
   @override
   String get helpExampleContent =>
-      '原始:\nphoto_1.jpg\nphoto_2.jpg\n規則: 新增前綴 \"2026_\" 並將 \"_\" 取代為 \"-\"\n結果: 2026_photo-1.jpg, 2026_photo-2.jpg (0項衝突)。';
+      '目前檔名：photo 1.jpg, photo 2.jpg, photo 3.jpg\n尋找文字：photo · 取代為：trip · 後綴：_web · 僅套用至檔名主體：開啟\ntrip 1_web.jpg\ntrip 2_web.jpg\ntrip 3_web.jpg\n已變更：3 · 未變更：0 · 重複：0';
 
   @override
   String get helpLimitsTitle => '驗證與限制';
 
   @override
-  String get helpLimitsContent => '僅為純文字字串模擬工具。不請求裝置儲存權限，不存取檔案系統，不實際變更磁碟檔案名稱。';
+  String get helpLimitsContent =>
+      '請輸入 1 到 500 個檔名，總計不超過 50,000 個字元，並至少設定一項規則：與「取代為」不同的「尋找文字」、前綴或後綴。名稱和規則不可包含控制字元、/ 或 \\。規則不可產生空白名稱或超過 255 個 Unicode 字元的名稱。僅套用至主體時，位於開頭或結尾的點不視為副檔名分隔符號。重複以區分大小寫的完全一致判斷，App 不檢查任何作業系統的檔名規則。出錯後，上一次有效預覽仍會保留在畫面上。';
 
   @override
   String get helpDataAndPrivacyTitle => '本機資料與廣告';
 
   @override
   String get helpDataAndPrivacyContent =>
-      '所有檔名僅在記憶體中處理，絕不上傳或儲存。螢幕下方顯示標準Google AdMob橫幅廣告。';
+      '檔名和規則只在 App 開啟期間保留在此畫面上。App 不會讀取、重新命名或儲存檔案，不會自動讀取剪貼簿，不保留歷史記錄，也不需要儲存空間權限或帳戶；不會向伺服器傳送任何內容。畫面底部的標準 AdMob 橫幅廣告是 App 中唯一使用網路的部分。';
+
+  @override
+  String get adPrivacyOptions => '廣告隱私選項';
+
+  @override
+  String get adPrivacyError => '暫時無法開啟隱私選項，請稍後再試。';
 }

@@ -124,40 +124,46 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      '실제 디스크 파일을 수정하기 전에 여러 파일명에 접두사, 접미사, 찾기/바꾸기, 번호 매기기 규칙을 적용한 결과와 중복 발생 여부를 오프라인으로 미리 검증합니다.';
+      '찾아 바꾸기, 접두사, 접미사를 적용했을 때 파일명 목록이 어떻게 바뀌는지 보여 주고 똑같아지는 변경 파일명을 표시합니다. 실제 파일을 열거나 이름을 바꾸거나 접근하지 않습니다.';
 
   @override
   String get helpHowToUseTitle => '사용 방법';
 
   @override
   String get helpHowToUseContent =>
-      '원본 파일명들을 한 줄에 하나씩 입력하세요. 추가할 접두사, 접미사, 찾을 문자열 및 바꿀 문자열을 설정하면 즉시 결과가 미리 표시됩니다.';
+      '1. 현재 파일명에 한 줄에 하나씩 이름을 입력하거나 붙여 넣습니다. 빈 줄은 무시되고 앞뒤 공백은 제거됩니다.\n2. 찾을 텍스트, 바꿀 텍스트, 접두사, 접미사 중 필요한 항목을 채웁니다. 찾을 텍스트는 대소문자를 구분하며, 비워 두면 접두사나 접미사만 추가합니다.\n3. 파일명 본문에만 적용을 켜 두면 마지막 점 뒤의 확장자는 그대로 두고, 끄면 이름 전체를 바꿉니다.\n4. 변경 미리보기를 누릅니다. 입력 지우기는 모든 입력과 미리보기를 지웁니다.';
 
   @override
   String get helpReadingResultsTitle => '결과 확인';
 
   @override
   String get helpReadingResultsContent =>
-      '변경 전후의 파일명을 1:1로 비교해 보여주며, 변경된 파일 개수와 함께 결과에 중복된 이름이 발생할 경우 경고 표시를 제공합니다.';
+      '변경, 변경 없음, 중복은 목록 전체를 요약합니다. 각 행에는 행 번호, 원래 이름, 화살표 뒤의 변경 파일명이 표시됩니다. 규칙은 찾을 텍스트를 모두 바꾼 뒤 접두사, 접미사 순서로 적용됩니다. 변경 파일명이 정확히 같으면 해당 행마다 중복된 행 번호와 함께 경고가 표시됩니다.';
 
   @override
   String get helpExampleTitle => '대표 예시';
 
   @override
   String get helpExampleContent =>
-      '원본:\nphoto_1.jpg\nphoto_2.jpg\n규칙: 접두사 \"2026_\" 추가 및 \"_\"를 \"-\"로 치환\n결과: 2026_photo-1.jpg, 2026_photo-2.jpg (중복 0건).';
+      '현재 파일명: photo 1.jpg, photo 2.jpg, photo 3.jpg\n찾을 텍스트: photo · 바꿀 텍스트: trip · 접미사: _web · 파일명 본문에만 적용: 켬\ntrip 1_web.jpg\ntrip 2_web.jpg\ntrip 3_web.jpg\n변경: 3 · 변경 없음: 0 · 중복: 0';
 
   @override
   String get helpLimitsTitle => '검증 및 제한사항';
 
   @override
   String get helpLimitsContent =>
-      '텍스트 시뮬레이션 전용 도구입니다. 기기 파일 시스템에 접근하지 않으며 실제 저장소의 파일 이름을 직접 변경하지 않습니다.';
+      '파일명은 1~500개, 전체 50,000자 이하로 입력하고 바꿀 텍스트와 다른 찾을 텍스트, 접두사, 접미사 중 하나 이상을 지정해야 합니다. 이름과 규칙에는 제어 문자, /, \\를 쓸 수 없습니다. 규칙 결과가 빈 이름이거나 유니코드 문자 255자를 넘으면 안 됩니다. 본문만 적용할 때 첫 글자나 마지막 글자인 점은 확장자 구분자로 보지 않습니다. 중복은 대소문자를 구분하는 정확한 일치로 판단하며, 운영체제별 파일명 규칙은 검사하지 않습니다. 오류가 나도 마지막 유효한 미리보기는 화면에 남습니다.';
 
   @override
   String get helpDataAndPrivacyTitle => '로컬 데이터 및 광고';
 
   @override
   String get helpDataAndPrivacyContent =>
-      '입력한 파일명은 메모리 내에서만 처리되며 외부로 전송되거나 저장되지 않습니다. 화면 하단에 Google AdMob 표준 배너 광고가 표시됩니다.';
+      '파일명과 규칙은 앱을 사용하는 동안 이 화면에만 있습니다. 앱은 파일을 읽거나 이름을 바꾸거나 저장하지 않고, 클립보드를 스스로 읽지 않으며, 기록을 남기지 않고, 저장소 권한이나 계정도 필요 없습니다. 서버로 전송되는 내용도 없습니다. 화면 하단의 표준 AdMob 배너만 네트워크를 사용합니다.';
+
+  @override
+  String get adPrivacyOptions => '광고 개인정보 설정';
+
+  @override
+  String get adPrivacyError => '개인정보 설정을 열 수 없습니다. 나중에 다시 시도하세요.';
 }

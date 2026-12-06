@@ -128,40 +128,47 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Mostra un\'anteprima della rinomina file (prefisso, suffisso, sostituisci) e segnala collisioni di nomi prima delle modifiche.';
+      'Mostra come apparirebbe un elenco di nomi file dopo un trova e sostituisci, un prefisso e un suffisso, e segnala i nomi proposti che diventerebbero identici, senza aprire, rinominare o accedere in alcun modo ai file.';
 
   @override
   String get helpHowToUseTitle => 'Come usare';
 
   @override
   String get helpHowToUseContent =>
-      'Incolla i nomi di file originali (uno per riga). Configura prefisso, suffisso o testo da sostituire per vedere il risultato.';
+      '1. Digita o incolla i nomi in Nomi file attuali, uno per riga. Le righe vuote vengono ignorate e gli spazi iniziali e finali rimossi.\n2. Compila a piacere Testo da trovare, Sostituisci con, Prefisso e Suffisso. La ricerca distingue maiuscole e minuscole; lasciala vuota per aggiungere solo prefisso o suffisso.\n3. Con Applica solo al nome senza estensione attivo, l\'estensione dopo l\'ultimo punto resta invariata; disattivalo per modificare l\'intero nome.\n4. Tocca Visualizza modifiche. Cancella input svuota tutti i campi e rimuove l\'anteprima.';
 
   @override
   String get helpReadingResultsTitle => 'Lettura dei risultati';
 
   @override
   String get helpReadingResultsContent =>
-      'Mostra i nomi originali e modificati affiancati, conta le modifiche ed evidenzia eventuali duplicati con avvisi.';
+      'Modificati, Invariati e Duplicati riassumono l\'elenco. Ogni riga mostra il suo numero, il nome originale e, dopo la freccia, il nome proposto. Le regole si applicano in questo ordine: ogni occorrenza del testo da trovare viene sostituita, poi si aggiunge il prefisso e infine il suffisso. Quando più nomi proposti sono esattamente uguali, ciascuno viene segnalato con Nome proposto duplicato nelle righe e i numeri di riga.';
 
   @override
   String get helpExampleTitle => 'Esempio';
 
   @override
   String get helpExampleContent =>
-      'Originale:\nphoto_1.jpg\nphoto_2.jpg\nRegola: Prefisso \"2026_\" e sostituisci \"_\" con \"-\"\nRisultato: 2026_photo-1.jpg, 2026_photo-2.jpg (0 collisioni).';
+      'Nomi file attuali: photo 1.jpg, photo 2.jpg, photo 3.jpg\nTesto da trovare: photo · Sostituisci con: trip · Suffisso: _web · Applica solo al nome senza estensione: attivo\ntrip 1_web.jpg\ntrip 2_web.jpg\ntrip 3_web.jpg\nModificati: 3 · Invariati: 0 · Duplicati: 0';
 
   @override
   String get helpLimitsTitle => 'Validazione e limitazioni';
 
   @override
   String get helpLimitsContent =>
-      'Puro simulatore di testo. Non accede al file system del dispositivo né rinomina file reali sul disco.';
+      'Inserisci da 1 a 500 nomi file e non più di 50.000 caratteri, e imposta almeno una regola: un testo da trovare diverso da Sostituisci con, un prefisso o un suffisso. Nomi e regole non possono contenere caratteri di controllo, / o \\. Una regola non può produrre un nome vuoto o più lungo di 255 caratteri Unicode. Nella modalità solo nome, un punto che sia il primo o l\'ultimo carattere non viene considerato separatore di estensione. I duplicati sono corrispondenze esatte che distinguono maiuscole e minuscole; l\'app non verifica le regole sui nomi file di alcun sistema operativo. Dopo un errore l\'ultima anteprima valida resta sullo schermo.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Dati locali e annunci';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'I nomi dei file sono elaborati solo in memoria senza salvataggi o caricamenti. In basso è visibile un banner AdMob.';
+      'Nomi file e regole restano in questa schermata solo mentre l\'app è aperta. L\'app non legge, rinomina né salva file, non legge gli appunti di sua iniziativa, non conserva cronologia e non richiede permessi di archiviazione né account; nulla viene inviato a un server. Il banner AdMob standard in fondo allo schermo è l\'unica parte dell\'app che usa la rete.';
+
+  @override
+  String get adPrivacyOptions => 'Privacy degli annunci';
+
+  @override
+  String get adPrivacyError =>
+      'Le opzioni sulla privacy non sono disponibili. Riprova più tardi.';
 }

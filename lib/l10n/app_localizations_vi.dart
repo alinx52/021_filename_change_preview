@@ -128,40 +128,47 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Xem trước các thay đổi đổi tên tệp hàng loạt (tiền tố, hậu tố, thay thế) và cảnh báo trùng tên trước khi thực hiện.';
+      'Cho thấy danh sách tên tệp sẽ ra sao sau khi tìm và thay thế, thêm tiền tố và hậu tố, đồng thời đánh dấu các tên đề xuất sẽ trùng nhau, mà không mở, đổi tên hay truy cập bất kỳ tệp nào.';
 
   @override
   String get helpHowToUseTitle => 'Cách sử dụng';
 
   @override
   String get helpHowToUseContent =>
-      'Dán tên tệp gốc (mỗi tệp một dòng). Cấu hình tiền tố, hậu tố hoặc thay thế văn bản để xem kết quả cập nhật ngay lập tức.';
+      '1. Nhập hoặc dán tên vào Tên tệp hiện tại, mỗi dòng một tên. Dòng trống bị bỏ qua và khoảng trắng ở hai đầu được cắt bỏ.\n2. Điền tùy ý Văn bản cần tìm, Thay thế bằng, Tiền tố và Hậu tố. Việc tìm có phân biệt chữ hoa chữ thường; để trống để chỉ thêm tiền tố hoặc hậu tố.\n3. Khi bật Chỉ áp dụng cho tên không gồm phần mở rộng, phần mở rộng sau dấu chấm cuối cùng được giữ nguyên; tắt đi để đổi toàn bộ tên.\n4. Chạm vào Xem trước thay đổi. Xóa nội dung nhập làm trống mọi ô và xóa bản xem trước.';
 
   @override
   String get helpReadingResultsTitle => 'Đọc kết quả';
 
   @override
   String get helpReadingResultsContent =>
-      'Hiển thị song song tên tệp gốc và tên tệp đã đổi, đếm số lượng thay đổi và làm nổi bật các tên bị trùng lặp.';
+      'Đã đổi, Không đổi và Trùng lặp tóm tắt cả danh sách. Mỗi hàng hiển thị số dòng, tên gốc và sau mũi tên là tên đề xuất. Quy tắc được áp dụng theo thứ tự: thay mọi lần xuất hiện của văn bản cần tìm, sau đó thêm tiền tố, rồi thêm hậu tố. Khi các tên đề xuất giống hệt nhau, mỗi tên được đánh dấu bằng Tên đề xuất bị trùng ở các dòng kèm số dòng.';
 
   @override
   String get helpExampleTitle => 'Ví dụ';
 
   @override
   String get helpExampleContent =>
-      'Gốc:\nphoto_1.jpg\nphoto_2.jpg\nQuy tắc: Tiền tố \"2026_\" & Thay \"_\" bằng \"-\"\nKết quả: 2026_photo-1.jpg, 2026_photo-2.jpg (0 xung đột).';
+      'Tên tệp hiện tại: photo 1.jpg, photo 2.jpg, photo 3.jpg\nVăn bản cần tìm: photo · Thay thế bằng: trip · Hậu tố: _web · Chỉ áp dụng cho tên không gồm phần mở rộng: bật\ntrip 1_web.jpg\ntrip 2_web.jpg\ntrip 3_web.jpg\nĐã đổi: 3 · Không đổi: 0 · Trùng lặp: 0';
 
   @override
   String get helpLimitsTitle => 'Xác thực & Giới hạn';
 
   @override
   String get helpLimitsContent =>
-      'Chỉ là công cụ mô phỏng chuỗi văn bản. Không truy cập bộ nhớ thiết bị hoặc đổi tên tệp thực tế trên đĩa.';
+      'Nhập từ 1 đến 500 tên tệp và không quá 50.000 ký tự, và đặt ít nhất một quy tắc: văn bản cần tìm khác với Thay thế bằng, tiền tố hoặc hậu tố. Tên và quy tắc không được chứa ký tự điều khiển, / hoặc \\. Quy tắc không được tạo ra tên trống hoặc tên dài hơn 255 ký tự Unicode. Ở chế độ chỉ áp dụng cho tên, dấu chấm ở vị trí đầu hoặc cuối không được coi là dấu tách phần mở rộng. Trùng lặp là khớp chính xác có phân biệt chữ hoa chữ thường; ứng dụng không kiểm tra quy tắc đặt tên tệp của hệ điều hành nào. Sau khi có lỗi, bản xem trước hợp lệ gần nhất vẫn ở trên màn hình.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Dữ liệu cục bộ & Quảng cáo';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Tên tệp được xử lý hoàn toàn trong bộ nhớ thiết bị mà không cần truy cập bộ nhớ. Biểu ngữ AdMob hiển thị ở dưới.';
+      'Tên tệp và quy tắc chỉ nằm trên màn hình này khi ứng dụng đang mở. Ứng dụng không bao giờ đọc, đổi tên hay lưu tệp, không tự đọc bộ nhớ tạm, không lưu lịch sử và không cần quyền bộ nhớ hay tài khoản; không có gì được gửi lên máy chủ. Biểu ngữ AdMob tiêu chuẩn ở cuối màn hình là phần duy nhất của ứng dụng dùng mạng.';
+
+  @override
+  String get adPrivacyOptions => 'Tùy chọn quyền riêng tư quảng cáo';
+
+  @override
+  String get adPrivacyError =>
+      'Tùy chọn quyền riêng tư hiện không khả dụng. Vui lòng thử lại sau.';
 }

@@ -130,40 +130,47 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get helpProblemSolvedContent =>
-      'Previsualiza cambios masivos de nombres de archivo (prefijo, sufijo, reemplazar) y detecta duplicados antes de aplicarlos.';
+      'Muestra cómo quedaría una lista de nombres de archivo tras buscar y reemplazar, añadir un prefijo y un sufijo, y marca los nombres propuestos que resultarían idénticos, sin abrir, renombrar ni acceder a ningún archivo.';
 
   @override
   String get helpHowToUseTitle => 'Cómo usar';
 
   @override
   String get helpHowToUseContent =>
-      'Pega los nombres de archivo originales (uno por línea). Configura prefijo, sufijo o texto de reemplazo para ver el resultado en vivo.';
+      '1. Escribe o pega los nombres en Nombres de archivo actuales, uno por línea. Las líneas en blanco se ignoran y se quitan los espacios de los extremos.\n2. Rellena lo que necesites de Texto que buscar, Reemplazar por, Prefijo y Sufijo. La búsqueda distingue mayúsculas y minúsculas; déjala vacía para añadir solo un prefijo o sufijo.\n3. Con Aplicar solo al nombre sin extensión activado, la extensión tras el último punto no cambia; desactívalo para cambiar el nombre completo.\n4. Toca Previsualizar cambios. Borrar entrada vacía todos los campos y quita la vista previa.';
 
   @override
   String get helpReadingResultsTitle => 'Interpretación de resultados';
 
   @override
   String get helpReadingResultsContent =>
-      'Muestra nombres originales y modificados en paralelo, cuenta los cambios y resalta duplicados con advertencias.';
+      'Cambiados, Sin cambios y Duplicados resumen la lista. Cada fila muestra su número, el nombre original y, tras la flecha, el nombre propuesto. Las reglas se aplican en este orden: se reemplazan todas las apariciones del texto buscado, luego se añade el prefijo y después el sufijo. Si varios nombres propuestos son exactamente iguales, cada uno se marca con Nombre propuesto duplicado en las filas y los números de fila.';
 
   @override
   String get helpExampleTitle => 'Ejemplo';
 
   @override
   String get helpExampleContent =>
-      'Original:\nphoto_1.jpg\nphoto_2.jpg\nRegla: Prefijo \"2026_\" y reemplazar \"_\" por \"-\"\nResultado: 2026_photo-1.jpg, 2026_photo-2.jpg (0 colisiones).';
+      'Nombres de archivo actuales: photo 1.jpg, photo 2.jpg, photo 3.jpg\nTexto que buscar: photo · Reemplazar por: trip · Sufijo: _web · Aplicar solo al nombre sin extensión: activado\ntrip 1_web.jpg\ntrip 2_web.jpg\ntrip 3_web.jpg\nCambiados: 3 · Sin cambios: 0 · Duplicados: 0';
 
   @override
   String get helpLimitsTitle => 'Validaciones y límites';
 
   @override
   String get helpLimitsContent =>
-      'Simulador de texto únicamente. No accede al almacenamiento del dispositivo ni renombra archivos reales en disco.';
+      'Introduce de 1 a 500 nombres de archivo y no más de 50.000 caracteres, y define al menos una regla: un Texto que buscar distinto de Reemplazar por, un prefijo o un sufijo. Los nombres y las reglas no pueden contener caracteres de control, / ni \\. Una regla no puede producir un nombre vacío ni uno de más de 255 caracteres Unicode. Con la opción de solo el nombre, un punto que sea el primer o el último carácter no se trata como separador de extensión. Los duplicados son coincidencias exactas que distinguen mayúsculas y minúsculas; la app no comprueba las reglas de nombres de ningún sistema operativo. Tras un error, la última vista previa válida sigue en pantalla.';
 
   @override
   String get helpDataAndPrivacyTitle => 'Datos locales y anuncios';
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Los nombres de archivo se procesan en la memoria sin guardarse ni subirse. Se muestra un banner estándar de AdMob.';
+      'Los nombres de archivo y las reglas solo están en esta pantalla mientras la app está abierta. La app nunca lee, renombra ni guarda archivos, no lee el portapapeles por su cuenta, no guarda historial y no necesita permiso de almacenamiento ni cuenta; no se envía nada a ningún servidor. El banner estándar de AdMob de la parte inferior es la única parte de la app que usa la red.';
+
+  @override
+  String get adPrivacyOptions => 'Opciones de privacidad publicitaria';
+
+  @override
+  String get adPrivacyError =>
+      'Las opciones de privacidad no están disponibles. Inténtalo más tarde.';
 }

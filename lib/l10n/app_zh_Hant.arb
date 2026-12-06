@@ -34,15 +34,17 @@
   "helpTooltip": "說明與指南",
   "helpTitle": "檔名批次修改預覽指南",
   "helpProblemSolvedTitle": "解決的問題",
-  "helpProblemSolvedContent": "在實際修改檔案前，離線預覽批次檔名新增前綴、後綴、尋找取代或編號後的結果，提前揪出命名衝突。",
+  "helpProblemSolvedContent": "顯示一組檔名在尋找取代、加上前綴和後綴後的樣子，並標出會變得完全相同的建議檔名；不會開啟、重新命名或以其他方式存取任何檔案。",
   "helpHowToUseTitle": "使用方法",
-  "helpHowToUseContent": "逐行輸入原始檔名。設定欲新增的前綴、後綴、尋找與取代文字，即可即時查看預覽結果。",
+  "helpHowToUseContent": "1. 在「目前檔名」中每行輸入或貼上一個名稱。空白行會被忽略，前後空格會被移除。\n2. 視需要填寫「尋找文字」「取代為」「前綴」和「後綴」。尋找會區分大小寫；留空則只加上前綴或後綴。\n3. 開啟「僅套用至檔名主體」時，最後一個點之後的副檔名保持不變；關閉則修改整個名稱。\n4. 輕觸「預覽變更」。「清除輸入」會清空所有欄位和預覽。",
   "helpReadingResultsTitle": "查看結果",
-  "helpReadingResultsContent": "並列對比修改前後的檔名，統計變更數量，並在產生重複檔名時以顯眼顏色標記警示。",
+  "helpReadingResultsContent": "「已變更」「未變更」和「重複」彙總整份清單。每一行顯示行號、原始名稱，以及箭頭後的建議檔名。規則的執行順序是：先取代所有尋找文字，再加上前綴，最後加上後綴。建議檔名完全相同時，每個相關行都會標示重複的行號。",
   "helpExampleTitle": "範例",
-  "helpExampleContent": "原始:\nphoto_1.jpg\nphoto_2.jpg\n規則: 新增前綴 \"2026_\" 並將 \"_\" 取代為 \"-\"\n結果: 2026_photo-1.jpg, 2026_photo-2.jpg (0項衝突)。",
+  "helpExampleContent": "目前檔名：photo 1.jpg, photo 2.jpg, photo 3.jpg\n尋找文字：photo · 取代為：trip · 後綴：_web · 僅套用至檔名主體：開啟\ntrip 1_web.jpg\ntrip 2_web.jpg\ntrip 3_web.jpg\n已變更：3 · 未變更：0 · 重複：0",
   "helpLimitsTitle": "驗證與限制",
-  "helpLimitsContent": "僅為純文字字串模擬工具。不請求裝置儲存權限，不存取檔案系統，不實際變更磁碟檔案名稱。",
+  "helpLimitsContent": "請輸入 1 到 500 個檔名，總計不超過 50,000 個字元，並至少設定一項規則：與「取代為」不同的「尋找文字」、前綴或後綴。名稱和規則不可包含控制字元、/ 或 \\。規則不可產生空白名稱或超過 255 個 Unicode 字元的名稱。僅套用至主體時，位於開頭或結尾的點不視為副檔名分隔符號。重複以區分大小寫的完全一致判斷，App 不檢查任何作業系統的檔名規則。出錯後，上一次有效預覽仍會保留在畫面上。",
   "helpDataAndPrivacyTitle": "本機資料與廣告",
-  "helpDataAndPrivacyContent": "所有檔名僅在記憶體中處理，絕不上傳或儲存。螢幕下方顯示標準Google AdMob橫幅廣告。"
+  "helpDataAndPrivacyContent": "檔名和規則只在 App 開啟期間保留在此畫面上。App 不會讀取、重新命名或儲存檔案，不會自動讀取剪貼簿，不保留歷史記錄，也不需要儲存空間權限或帳戶；不會向伺服器傳送任何內容。畫面底部的標準 AdMob 橫幅廣告是 App 中唯一使用網路的部分。",
+  "adPrivacyOptions": "廣告隱私選項",
+  "adPrivacyError": "暫時無法開啟隱私選項，請稍後再試。"
 }
