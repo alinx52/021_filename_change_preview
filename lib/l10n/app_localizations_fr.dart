@@ -165,7 +165,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Les noms de fichiers et les règles restent sur cet écran uniquement pendant que l\'application est ouverte. L\'application ne lit, ne renomme ni n\'enregistre aucun fichier, ne lit pas le presse-papiers d\'elle-même, ne conserve aucun historique et ne demande ni autorisation de stockage ni compte ; rien n\'est envoyé à un serveur. La bannière AdMob standard en bas de l\'écran est la seule partie de l\'application qui utilise le réseau.';
+      'Les noms de fichiers et les règles restent sur cet écran uniquement pendant que l\'application est ouverte. L\'application ne lit, ne renomme ni n\'enregistre aucun fichier, ne lit pas le presse-papiers d\'elle-même, ne conserve aucun historique et ne demande ni autorisation de stockage ni compte ; rien n\'est envoyé à un serveur. La langue et l\'apparence choisies sont enregistrées sur cet appareil. La bannière AdMob standard en bas de l\'écran est la seule partie de l\'application qui utilise le réseau.';
 
   @override
   String get adPrivacyOptions => 'Confidentialité des publicités';

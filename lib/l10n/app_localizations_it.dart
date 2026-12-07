@@ -163,7 +163,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Nomi file e regole restano in questa schermata solo mentre l\'app è aperta. L\'app non legge, rinomina né salva file, non legge gli appunti di sua iniziativa, non conserva cronologia e non richiede permessi di archiviazione né account; nulla viene inviato a un server. Il banner AdMob standard in fondo allo schermo è l\'unica parte dell\'app che usa la rete.';
+      'Nomi file e regole restano in questa schermata solo mentre l\'app è aperta. L\'app non legge, rinomina né salva file, non legge gli appunti di sua iniziativa, non conserva cronologia e non richiede permessi di archiviazione né account; nulla viene inviato a un server. La lingua e l\'aspetto scelti vengono salvati su questo dispositivo. Il banner AdMob standard in fondo allo schermo è l\'unica parte dell\'app che usa la rete.';
 
   @override
   String get adPrivacyOptions => 'Privacy degli annunci';

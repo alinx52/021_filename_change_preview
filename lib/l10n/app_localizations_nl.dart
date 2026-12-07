@@ -164,7 +164,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Bestandsnamen en regels staan alleen op dit scherm zolang de app geopend is. De app leest, hernoemt of bewaart nooit bestanden, leest het klembord niet uit zichzelf, houdt geen geschiedenis bij en heeft geen opslagtoestemming of account nodig; er wordt niets naar een server verzonden. De standaard AdMob-banner onderaan het scherm is het enige deel van de app dat het netwerk gebruikt.';
+      'Bestandsnamen en regels staan alleen op dit scherm zolang de app geopend is. De app leest, hernoemt of bewaart nooit bestanden, leest het klembord niet uit zichzelf, houdt geen geschiedenis bij en heeft geen opslagtoestemming of account nodig; er wordt niets naar een server verzonden. De gekozen taal en weergave worden op dit apparaat bewaard. De standaard AdMob-banner onderaan het scherm is het enige deel van de app dat het netwerk gebruikt.';
 
   @override
   String get adPrivacyOptions => 'Privacyopties voor advertenties';

@@ -79,7 +79,7 @@
   "helpLimitsTitle": "Validation & Limitations",
   "helpLimitsContent": "Enter 1 to 500 filenames and no more than 50,000 characters, and set at least one rule: a Find text that differs from Replace with, a Prefix or a Suffix. Names and rules cannot contain control characters, / or \\. A rule cannot produce an empty name or a name longer than 255 Unicode characters. In stem-only mode, a dot that is the first or last character is not treated as an extension separator. Collisions are exact, case-sensitive matches; the app does not check any operating system's filename rules. After an error, the last valid preview stays on screen.",
   "helpDataAndPrivacyTitle": "Local Data & Ads",
-  "helpDataAndPrivacyContent": "Filenames and rules stay on this screen only while the app is open. The app never reads, renames or saves files, does not read the clipboard on its own, keeps no history and needs no storage permission or account; nothing is sent to a server. A standard AdMob banner at the bottom of the screen is the only part of the app that uses the network.",
+  "helpDataAndPrivacyContent": "Filenames and rules stay on this screen only while the app is open. The app never reads, renames or saves files, does not read the clipboard on its own, keeps no history and needs no storage permission or account; nothing is sent to a server. Your language and appearance choices are saved on this device. A standard AdMob banner at the bottom of the screen is the only part of the app that uses the network.",
   "adPrivacyOptions": "Ad privacy options",
   "adPrivacyError": "Privacy options are unavailable. Please try again later."
 }

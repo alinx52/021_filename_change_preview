@@ -164,7 +164,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Os nomes de arquivo e as regras ficam nesta tela apenas enquanto o app está aberto. O app nunca lê, renomeia nem salva arquivos, não lê a área de transferência por conta própria, não guarda histórico e não precisa de permissão de armazenamento nem de conta; nada é enviado a um servidor. O banner padrão do AdMob na parte inferior da tela é a única parte do app que usa a rede.';
+      'Os nomes de arquivo e as regras ficam nesta tela apenas enquanto o app está aberto. O app nunca lê, renomeia nem salva arquivos, não lê a área de transferência por conta própria, não guarda histórico e não precisa de permissão de armazenamento nem de conta; nada é enviado a um servidor. O idioma e a aparência escolhidos ficam salvos neste dispositivo. O banner padrão do AdMob na parte inferior da tela é a única parte do app que usa a rede.';
 
   @override
   String get adPrivacyOptions => 'Privacidade dos anúncios';
@@ -333,7 +333,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Os nomes de arquivo e as regras ficam nesta tela apenas enquanto o app está aberto. O app nunca lê, renomeia nem salva arquivos, não lê a área de transferência por conta própria, não guarda histórico e não precisa de permissão de armazenamento nem de conta; nada é enviado a um servidor. O banner padrão do AdMob na parte inferior da tela é a única parte do app que usa a rede.';
+      'Os nomes de arquivo e as regras ficam nesta tela apenas enquanto o app está aberto. O app nunca lê, renomeia nem salva arquivos, não lê a área de transferência por conta própria, não guarda histórico e não precisa de permissão de armazenamento nem de conta; nada é enviado a um servidor. O idioma e a aparência escolhidos ficam salvos neste dispositivo. O banner padrão do AdMob na parte inferior da tela é a única parte do app que usa a rede.';
 
   @override
   String get adPrivacyOptions => 'Privacidade dos anúncios';

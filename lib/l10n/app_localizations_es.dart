@@ -165,7 +165,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Los nombres de archivo y las reglas solo están en esta pantalla mientras la app está abierta. La app nunca lee, renombra ni guarda archivos, no lee el portapapeles por su cuenta, no guarda historial y no necesita permiso de almacenamiento ni cuenta; no se envía nada a ningún servidor. El banner estándar de AdMob de la parte inferior es la única parte de la app que usa la red.';
+      'Los nombres de archivo y las reglas solo están en esta pantalla mientras la app está abierta. La app nunca lee, renombra ni guarda archivos, no lee el portapapeles por su cuenta, no guarda historial y no necesita permiso de almacenamiento ni cuenta; no se envía nada a ningún servidor. El idioma y la apariencia elegidos se guardan en este dispositivo. El banner estándar de AdMob de la parte inferior es la única parte de la app que usa la red.';
 
   @override
   String get adPrivacyOptions => 'Opciones de privacidad publicitaria';

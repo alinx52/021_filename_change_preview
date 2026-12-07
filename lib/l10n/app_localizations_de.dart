@@ -164,7 +164,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Dateinamen und Regeln bleiben nur auf diesem Bildschirm, solange die App geöffnet ist. Die App liest, benennt oder speichert keine Dateien, liest die Zwischenablage nicht selbstständig aus, führt keinen Verlauf und benötigt weder Speicherberechtigung noch Konto; es wird nichts an einen Server gesendet. Das Standard-AdMob-Banner unten auf dem Bildschirm ist der einzige Teil der App, der das Netzwerk nutzt.';
+      'Dateinamen und Regeln bleiben nur auf diesem Bildschirm, solange die App geöffnet ist. Die App liest, benennt oder speichert keine Dateien, liest die Zwischenablage nicht selbstständig aus, führt keinen Verlauf und benötigt weder Speicherberechtigung noch Konto; es wird nichts an einen Server gesendet. Die gewählte Sprache und Darstellung werden auf diesem Gerät gespeichert. Das Standard-AdMob-Banner unten auf dem Bildschirm ist der einzige Teil der App, der das Netzwerk nutzt.';
 
   @override
   String get adPrivacyOptions => 'Datenschutz für Werbung';

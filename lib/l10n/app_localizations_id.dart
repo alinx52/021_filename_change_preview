@@ -164,7 +164,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Nama file dan aturan hanya ada di layar ini selama aplikasi terbuka. Aplikasi tidak pernah membaca, mengganti nama, atau menyimpan file, tidak membaca papan klip dengan sendirinya, tidak menyimpan riwayat, dan tidak memerlukan izin penyimpanan atau akun; tidak ada yang dikirim ke server. Spanduk AdMob standar di bagian bawah layar adalah satu-satunya bagian aplikasi yang menggunakan jaringan.';
+      'Nama file dan aturan hanya ada di layar ini selama aplikasi terbuka. Aplikasi tidak pernah membaca, mengganti nama, atau menyimpan file, tidak membaca papan klip dengan sendirinya, tidak menyimpan riwayat, dan tidak memerlukan izin penyimpanan atau akun; tidak ada yang dikirim ke server. Pilihan bahasa dan tampilan Anda disimpan di perangkat ini. Spanduk AdMob standar di bagian bawah layar adalah satu-satunya bagian aplikasi yang menggunakan jaringan.';
 
   @override
   String get adPrivacyOptions => 'Opsi privasi iklan';

@@ -394,7 +394,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpDataAndPrivacyContent.
   ///
   /// In en, this message translates to:
-  /// **'Filenames and rules stay on this screen only while the app is open. The app never reads, renames or saves files, does not read the clipboard on its own, keeps no history and needs no storage permission or account; nothing is sent to a server. A standard AdMob banner at the bottom of the screen is the only part of the app that uses the network.'**
+  /// **'Filenames and rules stay on this screen only while the app is open. The app never reads, renames or saves files, does not read the clipboard on its own, keeps no history and needs no storage permission or account; nothing is sent to a server. Your language and appearance choices are saved on this device. A standard AdMob banner at the bottom of the screen is the only part of the app that uses the network.'**
   String get helpDataAndPrivacyContent;
 
   /// No description provided for @adPrivacyOptions.

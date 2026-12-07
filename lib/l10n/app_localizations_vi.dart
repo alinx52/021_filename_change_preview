@@ -163,7 +163,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Tên tệp và quy tắc chỉ nằm trên màn hình này khi ứng dụng đang mở. Ứng dụng không bao giờ đọc, đổi tên hay lưu tệp, không tự đọc bộ nhớ tạm, không lưu lịch sử và không cần quyền bộ nhớ hay tài khoản; không có gì được gửi lên máy chủ. Biểu ngữ AdMob tiêu chuẩn ở cuối màn hình là phần duy nhất của ứng dụng dùng mạng.';
+      'Tên tệp và quy tắc chỉ nằm trên màn hình này khi ứng dụng đang mở. Ứng dụng không bao giờ đọc, đổi tên hay lưu tệp, không tự đọc bộ nhớ tạm, không lưu lịch sử và không cần quyền bộ nhớ hay tài khoản; không có gì được gửi lên máy chủ. Ngôn ngữ và giao diện bạn chọn được lưu trên thiết bị này. Biểu ngữ AdMob tiêu chuẩn ở cuối màn hình là phần duy nhất của ứng dụng dùng mạng.';
 
   @override
   String get adPrivacyOptions => 'Tùy chọn quyền riêng tư quảng cáo';

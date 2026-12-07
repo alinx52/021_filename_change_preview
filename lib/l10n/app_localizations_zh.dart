@@ -158,7 +158,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      '文件名和规则只在应用打开期间保留在此屏幕上。应用不会读取、重命名或保存文件，不会自动读取剪贴板，不保留历史记录，也不需要存储权限或账户；不会向服务器发送任何内容。屏幕底部的标准 AdMob 横幅广告是应用中唯一使用网络的部分。';
+      '文件名和规则只在应用打开期间保留在此屏幕上。应用不会读取、重命名或保存文件，不会自动读取剪贴板，不保留历史记录，也不需要存储权限或账户；不会向服务器发送任何内容。您选择的语言和外观会保存在此设备上。屏幕底部的标准 AdMob 横幅广告是应用中唯一使用网络的部分。';
 
   @override
   String get adPrivacyOptions => '广告隐私选项';
@@ -320,7 +320,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get helpDataAndPrivacyContent =>
-      '文件名和规则只在应用打开期间保留在此屏幕上。应用不会读取、重命名或保存文件，不会自动读取剪贴板，不保留历史记录，也不需要存储权限或账户；不会向服务器发送任何内容。屏幕底部的标准 AdMob 横幅广告是应用中唯一使用网络的部分。';
+      '文件名和规则只在应用打开期间保留在此屏幕上。应用不会读取、重命名或保存文件，不会自动读取剪贴板，不保留历史记录，也不需要存储权限或账户；不会向服务器发送任何内容。您选择的语言和外观会保存在此设备上。屏幕底部的标准 AdMob 横幅广告是应用中唯一使用网络的部分。';
 
   @override
   String get adPrivacyOptions => '广告隐私选项';
@@ -482,7 +482,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get helpDataAndPrivacyContent =>
-      '檔名和規則只在 App 開啟期間保留在此畫面上。App 不會讀取、重新命名或儲存檔案，不會自動讀取剪貼簿，不保留歷史記錄，也不需要儲存空間權限或帳戶；不會向伺服器傳送任何內容。畫面底部的標準 AdMob 橫幅廣告是 App 中唯一使用網路的部分。';
+      '檔名和規則只在 App 開啟期間保留在此畫面上。App 不會讀取、重新命名或儲存檔案，不會自動讀取剪貼簿，不保留歷史記錄，也不需要儲存空間權限或帳戶；不會向伺服器傳送任何內容。您選擇的語言和外觀會儲存在此裝置上。畫面底部的標準 AdMob 橫幅廣告是 App 中唯一使用網路的部分。';
 
   @override
   String get adPrivacyOptions => '廣告隱私選項';
