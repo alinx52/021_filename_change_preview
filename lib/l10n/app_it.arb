@@ -44,7 +44,11 @@
   "helpLimitsTitle": "Validazione e limitazioni",
   "helpLimitsContent": "Inserisci da 1 a 500 nomi file e non più di 50.000 caratteri, e imposta almeno una regola: un testo da trovare diverso da Sostituisci con, un prefisso o un suffisso. Nomi e regole non possono contenere caratteri di controllo, / o \\. Una regola non può produrre un nome vuoto o più lungo di 255 caratteri Unicode. Nella modalità solo nome, un punto che sia il primo o l'ultimo carattere non viene considerato separatore di estensione. I duplicati sono corrispondenze esatte che distinguono maiuscole e minuscole; l'app non verifica le regole sui nomi file di alcun sistema operativo. Dopo un errore l'ultima anteprima valida resta sullo schermo.",
   "helpDataAndPrivacyTitle": "Dati locali e annunci",
-  "helpDataAndPrivacyContent": "Nomi file e regole restano in questa schermata solo mentre l'app è aperta. L'app non legge, rinomina né salva file, non legge gli appunti di sua iniziativa, non conserva cronologia e non richiede permessi di archiviazione né account; nulla viene inviato a un server. La lingua e l'aspetto scelti vengono salvati su questo dispositivo. Il banner AdMob standard in fondo allo schermo è l'unica parte dell'app che usa la rete.",
+  "helpDataAndPrivacyContent": "Gli ultimi nomi file, regole e anteprima vengono salvati solo su questo dispositivo e ripristinati alla successiva apertura dell'app; Cancella input li rimuove. L'app non legge, rinomina né salva file, non legge gli appunti di sua iniziativa e non richiede permessi di archiviazione né account; l'app stessa non invia nulla a un server. L'anteprima esce dall'app solo quando tocchi Copia risultato, che mette il testo negli appunti, oppure Condividi risultato, che passa il testo, nomi file inclusi, all'app che scegli nel menu di condivisione del sistema; sarà poi quell'app a decidere dove finisce il testo.Anche la lingua e l'aspetto scelti vengono salvati su questo dispositivo. Il banner AdMob standard in fondo allo schermo è l'unica parte dell'app che usa la rete.",
   "adPrivacyOptions": "Privacy degli annunci",
-  "adPrivacyError": "Le opzioni sulla privacy non sono disponibili. Riprova più tardi."
+  "adPrivacyError": "Le opzioni sulla privacy non sono disponibili. Riprova più tardi.",
+  "copyResultTooltip": "Copia risultato",
+  "shareResultTooltip": "Condividi risultato",
+  "resultCopied": "Risultato copiato",
+  "tryExample": "Prova esempio"
 }

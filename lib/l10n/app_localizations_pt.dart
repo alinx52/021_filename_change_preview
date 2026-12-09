@@ -164,7 +164,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Os nomes de arquivo e as regras ficam nesta tela apenas enquanto o app está aberto. O app nunca lê, renomeia nem salva arquivos, não lê a área de transferência por conta própria, não guarda histórico e não precisa de permissão de armazenamento nem de conta; nada é enviado a um servidor. O idioma e a aparência escolhidos ficam salvos neste dispositivo. O banner padrão do AdMob na parte inferior da tela é a única parte do app que usa a rede.';
+      'Os últimos nomes de arquivo, regras e a visualização ficam salvos apenas neste dispositivo e são restaurados na próxima vez que você abrir o app; Limpar entrada os remove. O app nunca lê, renomeia nem salva arquivos, não lê a área de transferência por conta própria e não precisa de permissão de armazenamento nem de conta; o próprio app não envia nada a um servidor. A visualização só sai do app quando você toca em Copiar resultado, que coloca o texto na área de transferência, ou em Compartilhar resultado, que entrega o texto, incluindo os nomes de arquivo, ao app que você escolher na janela de compartilhamento do sistema; esse app decide então para onde o texto vai.O idioma e a aparência escolhidos também ficam salvos neste dispositivo. O banner padrão do AdMob na parte inferior da tela é a única parte do app que usa a rede.';
 
   @override
   String get adPrivacyOptions => 'Privacidade dos anúncios';
@@ -172,6 +172,18 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'As opções de privacidade estão indisponíveis. Tente novamente mais tarde.';
+
+  @override
+  String get copyResultTooltip => 'Copiar resultado';
+
+  @override
+  String get shareResultTooltip => 'Compartilhar resultado';
+
+  @override
+  String get resultCopied => 'Resultado copiado';
+
+  @override
+  String get tryExample => 'Testar exemplo';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -333,7 +345,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Os nomes de arquivo e as regras ficam nesta tela apenas enquanto o app está aberto. O app nunca lê, renomeia nem salva arquivos, não lê a área de transferência por conta própria, não guarda histórico e não precisa de permissão de armazenamento nem de conta; nada é enviado a um servidor. O idioma e a aparência escolhidos ficam salvos neste dispositivo. O banner padrão do AdMob na parte inferior da tela é a única parte do app que usa a rede.';
+      'Os últimos nomes de arquivo, regras e a visualização ficam salvos apenas neste dispositivo e são restaurados na próxima vez que você abrir o app; Limpar entrada os remove. O app nunca lê, renomeia nem salva arquivos, não lê a área de transferência por conta própria e não precisa de permissão de armazenamento nem de conta; o próprio app não envia nada a um servidor. A visualização só sai do app quando você toca em Copiar resultado, que coloca o texto na área de transferência, ou em Compartilhar resultado, que entrega o texto, incluindo os nomes de arquivo, ao app que você escolher na janela de compartilhamento do sistema; esse app decide então para onde o texto vai.O idioma e a aparência escolhidos também ficam salvos neste dispositivo. O banner padrão do AdMob na parte inferior da tela é a única parte do app que usa a rede.';
 
   @override
   String get adPrivacyOptions => 'Privacidade dos anúncios';
@@ -341,4 +353,16 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get adPrivacyError =>
       'As opções de privacidade estão indisponíveis. Tente novamente mais tarde.';
+
+  @override
+  String get copyResultTooltip => 'Copiar resultado';
+
+  @override
+  String get shareResultTooltip => 'Compartilhar resultado';
+
+  @override
+  String get resultCopied => 'Resultado copiado';
+
+  @override
+  String get tryExample => 'Testar exemplo';
 }

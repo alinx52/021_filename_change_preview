@@ -44,7 +44,11 @@
   "helpLimitsTitle": "Validaciones y límites",
   "helpLimitsContent": "Introduce de 1 a 500 nombres de archivo y no más de 50.000 caracteres, y define al menos una regla: un Texto que buscar distinto de Reemplazar por, un prefijo o un sufijo. Los nombres y las reglas no pueden contener caracteres de control, / ni \\. Una regla no puede producir un nombre vacío ni uno de más de 255 caracteres Unicode. Con la opción de solo el nombre, un punto que sea el primer o el último carácter no se trata como separador de extensión. Los duplicados son coincidencias exactas que distinguen mayúsculas y minúsculas; la app no comprueba las reglas de nombres de ningún sistema operativo. Tras un error, la última vista previa válida sigue en pantalla.",
   "helpDataAndPrivacyTitle": "Datos locales y anuncios",
-  "helpDataAndPrivacyContent": "Los nombres de archivo y las reglas solo están en esta pantalla mientras la app está abierta. La app nunca lee, renombra ni guarda archivos, no lee el portapapeles por su cuenta, no guarda historial y no necesita permiso de almacenamiento ni cuenta; no se envía nada a ningún servidor. El idioma y la apariencia elegidos se guardan en este dispositivo. El banner estándar de AdMob de la parte inferior es la única parte de la app que usa la red.",
+  "helpDataAndPrivacyContent": "Los últimos nombres de archivo, reglas y vista previa se guardan solo en este dispositivo y se restauran la próxima vez que abras la app; Borrar entrada los elimina. La app nunca lee, renombra ni guarda archivos, no lee el portapapeles por su cuenta y no necesita permiso de almacenamiento ni cuenta; la propia app no envía nada a ningún servidor. La vista previa solo sale de la app cuando tocas Copiar resultado, que pone su texto en el portapapeles, o Compartir resultado, que entrega su texto, incluidos los nombres de archivo, a la app que elijas en el menú para compartir del sistema; esa app decide entonces adónde va el texto.El idioma y la apariencia elegidos también se guardan en este dispositivo. El banner estándar de AdMob de la parte inferior es la única parte de la app que usa la red.",
   "adPrivacyOptions": "Opciones de privacidad publicitaria",
-  "adPrivacyError": "Las opciones de privacidad no están disponibles. Inténtalo más tarde."
+  "adPrivacyError": "Las opciones de privacidad no están disponibles. Inténtalo más tarde.",
+  "copyResultTooltip": "Copiar resultado",
+  "shareResultTooltip": "Compartir resultado",
+  "resultCopied": "Resultado copiado",
+  "tryExample": "Probar ejemplo"
 }

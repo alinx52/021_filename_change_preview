@@ -56,6 +56,53 @@ void main() {
     }
   });
 
+  test('share action exists only because the approved spec permits it', () {
+    // ResultActions hands the preview, including filenames, to the system
+    // share sheet. That export is allowed only while app_spec.json explicitly
+    // permits data to leave the device on a user tap of copy or share.
+    final spec = jsonDecode(
+      File('app_spec.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    const permission =
+        'data leaves the device only when the user taps copy or share on a '
+        'result';
+    expect(spec['requirements'] as String, contains(permission));
+    expect(
+      (spec['planning'] as Map<String, dynamic>)['privacy'] as String,
+      contains(permission),
+    );
+    final actions = File('lib/task_actions.dart').readAsStringSync();
+    // The only share call is the tap handler, and it sends text only.
+    expect('SharePlus.instance.share('.allMatches(actions), hasLength(1));
+    expect(actions, contains('ShareParams(text: text)'));
+    expect(actions, contains('enabled ? () => unawaited(_share()) : null'));
+  });
+
+  test('privacy help discloses that copy and share move the preview out', () {
+    final en = _arb('en');
+    final privacy = en['helpDataAndPrivacyContent'] as String;
+    // The share action hands filenames to another app, so an absolute
+    // "nothing is sent" claim would be false.
+    expect(privacy, isNot(contains('nothing is sent')));
+    expect(privacy, contains('the app itself sends nothing to a server'));
+    expect(privacy, contains('including the filenames'));
+    expect(privacy, contains('system share sheet'));
+    for (final locale in _arbLocales()) {
+      final arb = _arb(locale);
+      final value = arb['helpDataAndPrivacyContent'] as String;
+      expect(
+        value,
+        contains(arb['shareResultTooltip'] as String),
+        reason: '$locale privacy help must name the share action',
+      );
+      expect(
+        value,
+        contains(arb['copyResultTooltip'] as String),
+        reason: '$locale privacy help must name the copy action',
+      );
+    }
+  });
+
   testWidgets('help example matches the preview logic in every locale', (
     tester,
   ) async {
@@ -149,6 +196,60 @@ void main() {
     expect(
       find.text('الاسم المقترح مكرر في الأسطر \u20661, 2\u2069'),
       findsNWidgets(2),
+    );
+  });
+
+  test('oversized replacement is rejected before the expansion is built', () {
+    // 250 matches of a 4,000,000-character replacement would need a
+    // 1,000,000,000-unit string if built before the 255 code point check.
+    final stopwatch = Stopwatch()..start();
+    expect(
+      () => buildFilenamePreview(
+        input: '${'a' * 250}.txt',
+        find: 'a',
+        replace: 'b' * 4000000,
+        prefix: '',
+        suffix: '',
+        stemOnly: true,
+      ),
+      throwsA(
+        isA<PreviewValidationException>().having(
+          (e) => e.error,
+          'error',
+          PreviewError.proposedNameTooLong,
+        ),
+      ),
+    );
+    expect(stopwatch.elapsed, lessThan(const Duration(seconds: 2)));
+  });
+
+  test('the early length check still counts code points, not units', () {
+    // 255 emoji are 510 UTF-16 units but exactly 255 code points.
+    final preview = buildFilenamePreview(
+      input: 'x.txt',
+      find: 'x',
+      replace: '😀' * 251,
+      prefix: '',
+      suffix: '',
+      stemOnly: true,
+    );
+    expect(preview.changes.single.proposed.runes.length, 255);
+    expect(
+      () => buildFilenamePreview(
+        input: 'x.txt',
+        find: 'x',
+        replace: '😀' * 252,
+        prefix: '',
+        suffix: '',
+        stemOnly: true,
+      ),
+      throwsA(
+        isA<PreviewValidationException>().having(
+          (e) => e.error,
+          'error',
+          PreviewError.proposedNameTooLong,
+        ),
+      ),
     );
   });
 }

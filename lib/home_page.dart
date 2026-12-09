@@ -7,10 +7,13 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'ad_banner.dart';
 import 'app_config.dart';
+import 'app_haptics.dart';
 import 'app_language_menu.dart';
 import 'design_system.dart';
 import 'filename_preview.dart';
 import 'l10n/app_localizations.dart';
+import 'session_store.dart';
+import 'task_actions.dart';
 
 /// Filenames and rules are technical text: lay them out left-to-right so
 /// dots, digits and separators never reorder, while keeping them aligned with
@@ -55,8 +58,120 @@ class _HomePageState extends State<HomePage> {
   FilenamePreview? _preview;
   PreviewError? _error;
 
+  /// The inputs that produced [_preview], kept so a relaunch can rebuild the
+  /// same preview even if the fields were edited afterwards.
+  Map<String, Object?>? _previewInputs;
+  Timer? _saveTimer;
+  bool _restoring = false;
+  bool _pristine = true;
+
+  List<TextEditingController> get _controllers => [
+    _filenamesController,
+    _findController,
+    _replaceController,
+    _prefixController,
+    _suffixController,
+  ];
+
+  bool get _isPristine =>
+      _preview == null &&
+      _stemOnly &&
+      _controllers.every((controller) => controller.text.isEmpty);
+
+  @override
+  void initState() {
+    super.initState();
+    for (final controller in _controllers) {
+      controller.addListener(_onInputChanged);
+    }
+    unawaited(_restoreSession());
+  }
+
+  void _onInputChanged() {
+    _syncPristine();
+    if (_restoring) {
+      return;
+    }
+    _saveTimer?.cancel();
+    _saveTimer = Timer(const Duration(milliseconds: 500), _saveSession);
+  }
+
+  void _syncPristine() {
+    final pristine = _isPristine;
+    if (pristine != _pristine && mounted) {
+      setState(() => _pristine = pristine);
+    }
+  }
+
+  Map<String, Object?> _currentInputs() => {
+    'filenames': _filenamesController.text,
+    'find': _findController.text,
+    'replace': _replaceController.text,
+    'prefix': _prefixController.text,
+    'suffix': _suffixController.text,
+    'stemOnly': _stemOnly,
+  };
+
+  void _saveSession() {
+    _saveTimer?.cancel();
+    unawaited(
+      AppSessionStore.save({
+        'inputs': _currentInputs(),
+        'preview': _previewInputs,
+      }),
+    );
+  }
+
+  Future<void> _restoreSession() async {
+    final saved = await AppSessionStore.load();
+    if (!mounted || saved == null || !_isPristine) {
+      return;
+    }
+    final inputs = saved['inputs'];
+    if (inputs is! Map) {
+      return;
+    }
+    String text(Map<dynamic, dynamic> map, String key) {
+      final value = map[key];
+      return value is String ? value : '';
+    }
+
+    _restoring = true;
+    _filenamesController.text = text(inputs, 'filenames');
+    _findController.text = text(inputs, 'find');
+    _replaceController.text = text(inputs, 'replace');
+    _prefixController.text = text(inputs, 'prefix');
+    _suffixController.text = text(inputs, 'suffix');
+    _restoring = false;
+    FilenamePreview? preview;
+    Map<String, Object?>? previewInputs;
+    final savedPreview = saved['preview'];
+    if (savedPreview is Map) {
+      try {
+        preview = buildFilenamePreview(
+          input: text(savedPreview, 'filenames'),
+          find: text(savedPreview, 'find'),
+          replace: text(savedPreview, 'replace'),
+          prefix: text(savedPreview, 'prefix'),
+          suffix: text(savedPreview, 'suffix'),
+          stemOnly: savedPreview['stemOnly'] != false,
+        );
+        previewInputs = savedPreview.cast<String, Object?>();
+      } on PreviewValidationException {
+        preview = null;
+      }
+    }
+    setState(() {
+      _stemOnly = inputs['stemOnly'] != false;
+      _preview = preview;
+      _previewInputs = previewInputs;
+      _pristine = _isPristine;
+    });
+  }
+
   @override
   void dispose() {
+    _saveTimer?.cancel();
     _filenamesController.dispose();
     _findController.dispose();
     _replaceController.dispose();
@@ -77,11 +192,28 @@ class _HomePageState extends State<HomePage> {
       );
       setState(() {
         _preview = preview;
+        _previewInputs = _currentInputs();
         _error = null;
+        _pristine = false;
       });
+      AppHaptics.success();
+      _saveSession();
     } on PreviewValidationException catch (exception) {
       setState(() => _error = exception.error);
+      AppHaptics.error();
     }
+  }
+
+  void _tryExample() {
+    _restoring = true;
+    _filenamesController.text = 'photo 1.jpg\nphoto 2.jpg\nphoto 3.jpg';
+    _findController.text = 'photo';
+    _replaceController.text = 'trip';
+    _prefixController.text = '';
+    _suffixController.text = '_web';
+    _restoring = false;
+    _stemOnly = true;
+    _previewChanges();
   }
 
   void _clear() {
@@ -93,8 +225,12 @@ class _HomePageState extends State<HomePage> {
     setState(() {
       _stemOnly = true;
       _preview = null;
+      _previewInputs = null;
       _error = null;
+      _pristine = true;
     });
+    _saveTimer?.cancel();
+    unawaited(AppSessionStore.clear());
   }
 
   @override
@@ -242,7 +378,14 @@ class _HomePageState extends State<HomePage> {
               contentPadding: EdgeInsets.zero,
               title: Text(l10n.stemOnly),
               value: _stemOnly,
-              onChanged: (value) => setState(() => _stemOnly = value),
+              onChanged: (value) {
+                AppHaptics.selection();
+                setState(() {
+                  _stemOnly = value;
+                  _pristine = _isPristine;
+                });
+                _saveSession();
+              },
             ),
             Row(
               children: [
@@ -255,12 +398,17 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                TextButton.icon(
-                  key: const ValueKey('clear-button'),
-                  onPressed: _clear,
-                  icon: const Icon(Icons.clear),
-                  label: Text(l10n.clearInput),
-                ),
+                // Clear has nothing to remove on the empty first screen, so the
+                // example takes its place until the user enters anything.
+                if (_pristine)
+                  TryExampleButton(onPressed: _tryExample)
+                else
+                  TextButton.icon(
+                    key: const ValueKey('clear-button'),
+                    onPressed: _clear,
+                    icon: const Icon(Icons.clear),
+                    label: Text(l10n.clearInput),
+                  ),
               ],
             ),
             if (_error case final error?) ...[
@@ -317,11 +465,18 @@ class _PreviewResults extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l10n.previewResults,
-          style: Theme.of(context).textTheme.titleMedium,
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.previewResults,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+            ResultActions(text: previewSummaryText(l10n, preview)),
+          ],
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 4),
         Wrap(
           spacing: 8,
           runSpacing: 8,
@@ -430,6 +585,27 @@ class _CountChip extends StatelessWidget {
       child: Text(label),
     );
   }
+}
+
+/// Plain-text form of a preview for copying or sharing: the counts, then each
+/// row number with its original and proposed name and any duplicate warning.
+String previewSummaryText(AppLocalizations l10n, FilenamePreview preview) {
+  final lines = <String>[
+    l10n.previewResults,
+    l10n.changedCount(preview.changedCount),
+    l10n.unchangedCount(preview.unchangedCount),
+    l10n.collisionsCount(preview.collisionCount),
+  ];
+  for (final change in preview.changes) {
+    lines
+      ..add('')
+      ..add(l10n.rowNumber(change.row))
+      ..add('${change.original} \u2192 ${change.proposed}');
+    if (change.hasCollision) {
+      lines.add(l10n.duplicateRows(change.collisionRows.join(', ')));
+    }
+  }
+  return lines.join('\n');
 }
 
 String _errorMessage(AppLocalizations l10n, PreviewError error) {

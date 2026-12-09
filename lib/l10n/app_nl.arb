@@ -44,7 +44,11 @@
   "helpLimitsTitle": "Validatie & Beperkingen",
   "helpLimitsContent": "Voer 1 tot 500 bestandsnamen en maximaal 50.000 tekens in, en stel minstens één regel in: een zoektekst die verschilt van Vervangen door, een voorvoegsel of een achtervoegsel. Namen en regels mogen geen besturingstekens, / of \\ bevatten. Een regel mag geen lege naam of een naam langer dan 255 Unicode-tekens opleveren. In de modus zonder extensie geldt een punt als eerste of laatste teken niet als scheidingsteken voor de extensie. Dubbele namen zijn exacte, hoofdlettergevoelige overeenkomsten; de app controleert de bestandsnaamregels van geen enkel besturingssysteem. Na een fout blijft het laatste geldige voorbeeld zichtbaar.",
   "helpDataAndPrivacyTitle": "Lokale gegevens & Advertenties",
-  "helpDataAndPrivacyContent": "Bestandsnamen en regels staan alleen op dit scherm zolang de app geopend is. De app leest, hernoemt of bewaart nooit bestanden, leest het klembord niet uit zichzelf, houdt geen geschiedenis bij en heeft geen opslagtoestemming of account nodig; er wordt niets naar een server verzonden. De gekozen taal en weergave worden op dit apparaat bewaard. De standaard AdMob-banner onderaan het scherm is het enige deel van de app dat het netwerk gebruikt.",
+  "helpDataAndPrivacyContent": "De laatste bestandsnamen, regels en het voorbeeld worden alleen op dit apparaat bewaard en hersteld wanneer je de app opnieuw opent; Invoer wissen verwijdert ze. De app leest, hernoemt of bewaart nooit bestanden, leest het klembord niet uit zichzelf en heeft geen opslagtoestemming of account nodig; de app zelf verzendt niets naar een server. Het voorbeeld verlaat de app alleen wanneer je op Resultaat kopiëren tikt, waarmee de tekst op het klembord komt, of op Resultaat delen, waarmee de tekst, inclusief bestandsnamen, wordt doorgegeven aan de app die je in het deelmenu van het systeem kiest; die app bepaalt daarna waar de tekst heen gaat.De gekozen taal en weergave worden ook op dit apparaat bewaard. De standaard AdMob-banner onderaan het scherm is het enige deel van de app dat het netwerk gebruikt.",
   "adPrivacyOptions": "Privacyopties voor advertenties",
-  "adPrivacyError": "De privacyopties zijn niet beschikbaar. Probeer het later opnieuw."
+  "adPrivacyError": "De privacyopties zijn niet beschikbaar. Probeer het later opnieuw.",
+  "copyResultTooltip": "Resultaat kopiëren",
+  "shareResultTooltip": "Resultaat delen",
+  "resultCopied": "Resultaat gekopieerd",
+  "tryExample": "Voorbeeld proberen"
 }

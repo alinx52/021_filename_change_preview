@@ -164,11 +164,23 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Nama file dan aturan hanya ada di layar ini selama aplikasi terbuka. Aplikasi tidak pernah membaca, mengganti nama, atau menyimpan file, tidak membaca papan klip dengan sendirinya, tidak menyimpan riwayat, dan tidak memerlukan izin penyimpanan atau akun; tidak ada yang dikirim ke server. Pilihan bahasa dan tampilan Anda disimpan di perangkat ini. Spanduk AdMob standar di bagian bawah layar adalah satu-satunya bagian aplikasi yang menggunakan jaringan.';
+      'Nama file, aturan, dan pratinjau terakhir hanya disimpan di perangkat ini dan dipulihkan saat Anda membuka aplikasi lagi; Hapus masukan akan menghapusnya. Aplikasi tidak pernah membaca, mengganti nama, atau menyimpan file, tidak membaca papan klip dengan sendirinya, dan tidak memerlukan izin penyimpanan atau akun; aplikasi ini sendiri tidak mengirim apa pun ke server. Pratinjau hanya keluar dari aplikasi saat Anda mengetuk Salin hasil, yang menaruh teksnya di papan klip, atau Bagikan hasil, yang menyerahkan teksnya, termasuk nama file, ke aplikasi yang Anda pilih di lembar berbagi sistem; aplikasi itulah yang kemudian menentukan ke mana teks tersebut dikirim.Pilihan bahasa dan tampilan Anda juga disimpan di perangkat ini. Spanduk AdMob standar di bagian bawah layar adalah satu-satunya bagian aplikasi yang menggunakan jaringan.';
 
   @override
   String get adPrivacyOptions => 'Opsi privasi iklan';
 
   @override
   String get adPrivacyError => 'Opsi privasi tidak tersedia. Coba lagi nanti.';
+
+  @override
+  String get copyResultTooltip => 'Salin hasil';
+
+  @override
+  String get shareResultTooltip => 'Bagikan hasil';
+
+  @override
+  String get resultCopied => 'Hasil disalin';
+
+  @override
+  String get tryExample => 'Coba contoh';
 }

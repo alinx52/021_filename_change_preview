@@ -159,11 +159,23 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'ファイル名とルールはアプリを開いている間だけこの画面にあります。アプリはファイルの読み取り、名前の変更、保存を行わず、クリップボードを自動で読み取らず、履歴も残しません。ストレージ権限やアカウントも不要で、サーバーには何も送信されません。選択した言語と外観はこの端末に保存されます。ネットワークを使うのは画面下部の標準 AdMob バナーだけです。';
+      '最新のファイル名、ルール、プレビュー結果はこの端末にのみ保存され、次にアプリを開いたときに復元されます。「入力を消去」で削除されます。アプリはファイルの読み取り、名前の変更、保存を行わず、クリップボードを自動で読み取りません。ストレージ権限やアカウントも不要で、アプリ自体がサーバーに何かを送信することはありません。プレビューがアプリの外に出るのは、「結果をコピー」をタップしてテキストをクリップボードに入れたときと、「結果を共有」をタップしてファイル名を含むテキストをシステムの共有シートで選んだアプリに渡したときだけです。その後のテキストの送信先は、そのアプリが決めます。選択した言語と外観もこの端末に保存されます。ネットワークを使うのは画面下部の標準 AdMob バナーだけです。';
 
   @override
   String get adPrivacyOptions => '広告のプライバシー設定';
 
   @override
   String get adPrivacyError => 'プライバシー設定を開けません。後でもう一度お試しください。';
+
+  @override
+  String get copyResultTooltip => '結果をコピー';
+
+  @override
+  String get shareResultTooltip => '結果を共有';
+
+  @override
+  String get resultCopied => '結果をコピーしました';
+
+  @override
+  String get tryExample => '例を試す';
 }

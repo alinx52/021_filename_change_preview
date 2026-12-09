@@ -164,7 +164,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Dateinamen und Regeln bleiben nur auf diesem Bildschirm, solange die App geöffnet ist. Die App liest, benennt oder speichert keine Dateien, liest die Zwischenablage nicht selbstständig aus, führt keinen Verlauf und benötigt weder Speicherberechtigung noch Konto; es wird nichts an einen Server gesendet. Die gewählte Sprache und Darstellung werden auf diesem Gerät gespeichert. Das Standard-AdMob-Banner unten auf dem Bildschirm ist der einzige Teil der App, der das Netzwerk nutzt.';
+      'Die zuletzt eingegebenen Dateinamen, Regeln und die Vorschau werden nur auf diesem Gerät gespeichert und beim nächsten Öffnen der App wiederhergestellt; Eingabe löschen entfernt sie. Die App liest, benennt oder speichert keine Dateien, liest die Zwischenablage nicht selbstständig aus und benötigt weder Speicherberechtigung noch Konto; die App selbst sendet nichts an einen Server. Die Vorschau verlässt die App nur, wenn du auf Ergebnis kopieren tippst, wodurch ihr Text in die Zwischenablage gelangt, oder auf Ergebnis teilen, wodurch ihr Text samt Dateinamen an die App übergeben wird, die du im System-Teilen-Menü auswählst; diese App bestimmt dann, wohin der Text gelangt.Die gewählte Sprache und Darstellung werden ebenfalls auf diesem Gerät gespeichert. Das Standard-AdMob-Banner unten auf dem Bildschirm ist der einzige Teil der App, der das Netzwerk nutzt.';
 
   @override
   String get adPrivacyOptions => 'Datenschutz für Werbung';
@@ -172,4 +172,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'Datenschutzoptionen sind nicht verfügbar. Bitte später erneut versuchen.';
+
+  @override
+  String get copyResultTooltip => 'Ergebnis kopieren';
+
+  @override
+  String get shareResultTooltip => 'Ergebnis teilen';
+
+  @override
+  String get resultCopied => 'Ergebnis kopiert';
+
+  @override
+  String get tryExample => 'Beispiel testen';
 }

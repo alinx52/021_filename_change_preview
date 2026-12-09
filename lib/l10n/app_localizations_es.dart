@@ -165,7 +165,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Los nombres de archivo y las reglas solo están en esta pantalla mientras la app está abierta. La app nunca lee, renombra ni guarda archivos, no lee el portapapeles por su cuenta, no guarda historial y no necesita permiso de almacenamiento ni cuenta; no se envía nada a ningún servidor. El idioma y la apariencia elegidos se guardan en este dispositivo. El banner estándar de AdMob de la parte inferior es la única parte de la app que usa la red.';
+      'Los últimos nombres de archivo, reglas y vista previa se guardan solo en este dispositivo y se restauran la próxima vez que abras la app; Borrar entrada los elimina. La app nunca lee, renombra ni guarda archivos, no lee el portapapeles por su cuenta y no necesita permiso de almacenamiento ni cuenta; la propia app no envía nada a ningún servidor. La vista previa solo sale de la app cuando tocas Copiar resultado, que pone su texto en el portapapeles, o Compartir resultado, que entrega su texto, incluidos los nombres de archivo, a la app que elijas en el menú para compartir del sistema; esa app decide entonces adónde va el texto.El idioma y la apariencia elegidos también se guardan en este dispositivo. El banner estándar de AdMob de la parte inferior es la única parte de la app que usa la red.';
 
   @override
   String get adPrivacyOptions => 'Opciones de privacidad publicitaria';
@@ -173,4 +173,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'Las opciones de privacidad no están disponibles. Inténtalo más tarde.';
+
+  @override
+  String get copyResultTooltip => 'Copiar resultado';
+
+  @override
+  String get shareResultTooltip => 'Compartir resultado';
+
+  @override
+  String get resultCopied => 'Resultado copiado';
+
+  @override
+  String get tryExample => 'Probar ejemplo';
 }

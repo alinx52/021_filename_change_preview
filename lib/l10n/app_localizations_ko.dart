@@ -159,11 +159,23 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      '파일명과 규칙은 앱을 사용하는 동안 이 화면에만 있습니다. 앱은 파일을 읽거나 이름을 바꾸거나 저장하지 않고, 클립보드를 스스로 읽지 않으며, 기록을 남기지 않고, 저장소 권한이나 계정도 필요 없습니다. 서버로 전송되는 내용도 없습니다. 선택한 언어와 화면 스타일은 이 기기에 저장됩니다. 화면 하단의 표준 AdMob 배너만 네트워크를 사용합니다.';
+      '최근 파일명, 규칙, 미리보기 결과는 이 기기에만 저장되며 다음에 앱을 열 때 복원됩니다. 입력 지우기를 누르면 삭제됩니다. 앱은 파일을 읽거나 이름을 바꾸거나 저장하지 않고, 클립보드를 스스로 읽지 않으며, 저장소 권한이나 계정도 필요 없습니다. 앱 자체는 서버로 아무것도 전송하지 않습니다. 미리보기는 결과 복사를 눌러 텍스트를 클립보드에 넣거나, 결과 공유를 눌러 파일명을 포함한 텍스트를 시스템 공유 시트에서 고른 앱에 넘길 때만 앱 밖으로 나갑니다. 그 뒤 텍스트가 어디로 가는지는 해당 앱이 정합니다.선택한 언어와 화면 스타일도 이 기기에 저장됩니다. 화면 하단의 표준 AdMob 배너만 네트워크를 사용합니다.';
 
   @override
   String get adPrivacyOptions => '광고 개인정보 설정';
 
   @override
   String get adPrivacyError => '개인정보 설정을 열 수 없습니다. 나중에 다시 시도하세요.';
+
+  @override
+  String get copyResultTooltip => '결과 복사';
+
+  @override
+  String get shareResultTooltip => '결과 공유';
+
+  @override
+  String get resultCopied => '결과를 복사했습니다';
+
+  @override
+  String get tryExample => '예시로 해 보기';
 }

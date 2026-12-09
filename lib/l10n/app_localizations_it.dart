@@ -163,7 +163,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Nomi file e regole restano in questa schermata solo mentre l\'app è aperta. L\'app non legge, rinomina né salva file, non legge gli appunti di sua iniziativa, non conserva cronologia e non richiede permessi di archiviazione né account; nulla viene inviato a un server. La lingua e l\'aspetto scelti vengono salvati su questo dispositivo. Il banner AdMob standard in fondo allo schermo è l\'unica parte dell\'app che usa la rete.';
+      'Gli ultimi nomi file, regole e anteprima vengono salvati solo su questo dispositivo e ripristinati alla successiva apertura dell\'app; Cancella input li rimuove. L\'app non legge, rinomina né salva file, non legge gli appunti di sua iniziativa e non richiede permessi di archiviazione né account; l\'app stessa non invia nulla a un server. L\'anteprima esce dall\'app solo quando tocchi Copia risultato, che mette il testo negli appunti, oppure Condividi risultato, che passa il testo, nomi file inclusi, all\'app che scegli nel menu di condivisione del sistema; sarà poi quell\'app a decidere dove finisce il testo.Anche la lingua e l\'aspetto scelti vengono salvati su questo dispositivo. Il banner AdMob standard in fondo allo schermo è l\'unica parte dell\'app che usa la rete.';
 
   @override
   String get adPrivacyOptions => 'Privacy degli annunci';
@@ -171,4 +171,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'Le opzioni sulla privacy non sono disponibili. Riprova più tardi.';
+
+  @override
+  String get copyResultTooltip => 'Copia risultato';
+
+  @override
+  String get shareResultTooltip => 'Condividi risultato';
+
+  @override
+  String get resultCopied => 'Risultato copiato';
+
+  @override
+  String get tryExample => 'Prova esempio';
 }

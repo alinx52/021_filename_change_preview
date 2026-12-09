@@ -158,13 +158,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      '文件名和规则只在应用打开期间保留在此屏幕上。应用不会读取、重命名或保存文件，不会自动读取剪贴板，不保留历史记录，也不需要存储权限或账户；不会向服务器发送任何内容。您选择的语言和外观会保存在此设备上。屏幕底部的标准 AdMob 横幅广告是应用中唯一使用网络的部分。';
+      '最近的文件名、规则和预览结果只保存在此设备上，下次打开应用时会恢复；点按“清除输入”即可删除。应用不会读取、重命名或保存文件，不会自动读取剪贴板，也不需要存储权限或账户；应用本身不会向服务器发送任何内容。只有当您点按“复制结果”把文本放入剪贴板，或点按“分享结果”把包含文件名的文本交给您在系统分享面板中选择的应用时，预览才会离开本应用；之后文本发往何处由该应用决定。您选择的语言和外观也会保存在此设备上。屏幕底部的标准 AdMob 横幅广告是应用中唯一使用网络的部分。';
 
   @override
   String get adPrivacyOptions => '广告隐私选项';
 
   @override
   String get adPrivacyError => '暂时无法打开隐私选项，请稍后重试。';
+
+  @override
+  String get copyResultTooltip => '复制结果';
+
+  @override
+  String get shareResultTooltip => '分享结果';
+
+  @override
+  String get resultCopied => '结果已复制';
+
+  @override
+  String get tryExample => '试用示例';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -320,13 +332,25 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get helpDataAndPrivacyContent =>
-      '文件名和规则只在应用打开期间保留在此屏幕上。应用不会读取、重命名或保存文件，不会自动读取剪贴板，不保留历史记录，也不需要存储权限或账户；不会向服务器发送任何内容。您选择的语言和外观会保存在此设备上。屏幕底部的标准 AdMob 横幅广告是应用中唯一使用网络的部分。';
+      '最近的文件名、规则和预览结果只保存在此设备上，下次打开应用时会恢复；点按“清除输入”即可删除。应用不会读取、重命名或保存文件，不会自动读取剪贴板，也不需要存储权限或账户；应用本身不会向服务器发送任何内容。只有当您点按“复制结果”把文本放入剪贴板，或点按“分享结果”把包含文件名的文本交给您在系统分享面板中选择的应用时，预览才会离开本应用；之后文本发往何处由该应用决定。您选择的语言和外观也会保存在此设备上。屏幕底部的标准 AdMob 横幅广告是应用中唯一使用网络的部分。';
 
   @override
   String get adPrivacyOptions => '广告隐私选项';
 
   @override
   String get adPrivacyError => '暂时无法打开隐私选项，请稍后重试。';
+
+  @override
+  String get copyResultTooltip => '复制结果';
+
+  @override
+  String get shareResultTooltip => '分享结果';
+
+  @override
+  String get resultCopied => '结果已复制';
+
+  @override
+  String get tryExample => '试用示例';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -482,11 +506,23 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get helpDataAndPrivacyContent =>
-      '檔名和規則只在 App 開啟期間保留在此畫面上。App 不會讀取、重新命名或儲存檔案，不會自動讀取剪貼簿，不保留歷史記錄，也不需要儲存空間權限或帳戶；不會向伺服器傳送任何內容。您選擇的語言和外觀會儲存在此裝置上。畫面底部的標準 AdMob 橫幅廣告是 App 中唯一使用網路的部分。';
+      '最近的檔名、規則和預覽結果只儲存在此裝置上，下次開啟 App 時會還原；點按「清除輸入」即可刪除。App 不會讀取、重新命名或儲存檔案，不會自動讀取剪貼簿，也不需要儲存空間權限或帳戶；App 本身不會向伺服器傳送任何內容。只有當您點按「複製結果」把文字放入剪貼簿，或點按「分享結果」把包含檔名的文字交給您在系統分享面板中選擇的 App 時，預覽才會離開本 App；之後文字傳往何處由該 App 決定。您選擇的語言和外觀也會儲存在此裝置上。畫面底部的標準 AdMob 橫幅廣告是 App 中唯一使用網路的部分。';
 
   @override
   String get adPrivacyOptions => '廣告隱私選項';
 
   @override
   String get adPrivacyError => '暫時無法開啟隱私選項，請稍後再試。';
+
+  @override
+  String get copyResultTooltip => '複製結果';
+
+  @override
+  String get shareResultTooltip => '分享結果';
+
+  @override
+  String get resultCopied => '已複製結果';
+
+  @override
+  String get tryExample => '試用範例';
 }

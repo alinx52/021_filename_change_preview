@@ -163,7 +163,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Tên tệp và quy tắc chỉ nằm trên màn hình này khi ứng dụng đang mở. Ứng dụng không bao giờ đọc, đổi tên hay lưu tệp, không tự đọc bộ nhớ tạm, không lưu lịch sử và không cần quyền bộ nhớ hay tài khoản; không có gì được gửi lên máy chủ. Ngôn ngữ và giao diện bạn chọn được lưu trên thiết bị này. Biểu ngữ AdMob tiêu chuẩn ở cuối màn hình là phần duy nhất của ứng dụng dùng mạng.';
+      'Tên tệp, quy tắc và bản xem trước gần nhất chỉ được lưu trên thiết bị này và được khôi phục khi bạn mở lại ứng dụng; Xóa nội dung nhập sẽ xóa chúng. Ứng dụng không bao giờ đọc, đổi tên hay lưu tệp, không tự đọc bộ nhớ tạm và không cần quyền bộ nhớ hay tài khoản; bản thân ứng dụng không gửi gì lên máy chủ. Bản xem trước chỉ rời khỏi ứng dụng khi bạn nhấn Sao chép kết quả để đưa văn bản vào bộ nhớ tạm, hoặc Chia sẻ kết quả để chuyển văn bản, kể cả tên tệp, cho ứng dụng bạn chọn trong bảng chia sẻ của hệ thống; sau đó ứng dụng đó quyết định văn bản được gửi đi đâu.Ngôn ngữ và giao diện bạn chọn cũng được lưu trên thiết bị này. Biểu ngữ AdMob tiêu chuẩn ở cuối màn hình là phần duy nhất của ứng dụng dùng mạng.';
 
   @override
   String get adPrivacyOptions => 'Tùy chọn quyền riêng tư quảng cáo';
@@ -171,4 +171,16 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'Tùy chọn quyền riêng tư hiện không khả dụng. Vui lòng thử lại sau.';
+
+  @override
+  String get copyResultTooltip => 'Sao chép kết quả';
+
+  @override
+  String get shareResultTooltip => 'Chia sẻ kết quả';
+
+  @override
+  String get resultCopied => 'Đã sao chép kết quả';
+
+  @override
+  String get tryExample => 'Thử ví dụ';
 }

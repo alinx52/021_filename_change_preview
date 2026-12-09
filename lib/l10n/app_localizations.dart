@@ -394,7 +394,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpDataAndPrivacyContent.
   ///
   /// In en, this message translates to:
-  /// **'Filenames and rules stay on this screen only while the app is open. The app never reads, renames or saves files, does not read the clipboard on its own, keeps no history and needs no storage permission or account; nothing is sent to a server. Your language and appearance choices are saved on this device. A standard AdMob banner at the bottom of the screen is the only part of the app that uses the network.'**
+  /// **'The latest filenames, rules and preview are saved only on this device and restored the next time you open the app; Clear input removes them. The app never reads, renames or saves files, does not read the clipboard on its own and needs no storage permission or account; the app itself sends nothing to a server. The preview leaves the app only when you tap Copy result, which puts its text on the clipboard, or Share result, which hands its text, including the filenames, to the app you pick in the system share sheet; that app then controls where the text goes. Your language and appearance choices are also saved on this device. A standard AdMob banner at the bottom of the screen is the only part of the app that uses the network.'**
   String get helpDataAndPrivacyContent;
 
   /// No description provided for @adPrivacyOptions.
@@ -408,6 +408,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy options are unavailable. Please try again later.'**
   String get adPrivacyError;
+
+  /// No description provided for @copyResultTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy result'**
+  String get copyResultTooltip;
+
+  /// No description provided for @shareResultTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Share result'**
+  String get shareResultTooltip;
+
+  /// No description provided for @resultCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Result copied'**
+  String get resultCopied;
+
+  /// No description provided for @tryExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Try example'**
+  String get tryExample;
 }
 
 class _AppLocalizationsDelegate

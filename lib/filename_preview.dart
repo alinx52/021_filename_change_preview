@@ -80,6 +80,20 @@ FilenamePreview buildFilenamePreview({
   final proposedNames = <String>[];
   for (final name in names) {
     final parts = stemOnly ? _splitFinalExtension(name) : (name, '');
+    // Reject oversized results before building them: a large Replace with
+    // repeated many times would otherwise allocate the whole expansion first.
+    // A code point takes at most two UTF-16 units, so more than
+    // 2 * _maxNameCodePoints units always means more than the limit.
+    final matches = find.isEmpty ? 0 : _countMatches(parts.$1, find);
+    final projectedUnits =
+        parts.$1.length +
+        matches * (replace.length - find.length) +
+        prefix.length +
+        suffix.length +
+        parts.$2.length;
+    if (projectedUnits > 2 * _maxNameCodePoints) {
+      throw const PreviewValidationException(PreviewError.proposedNameTooLong);
+    }
     var transformed = parts.$1;
     if (find.isNotEmpty) transformed = transformed.replaceAll(find, replace);
     transformed = '$prefix$transformed$suffix';
@@ -90,7 +104,7 @@ FilenamePreview buildFilenamePreview({
     if (_hasForbiddenCharacter(proposed)) {
       throw const PreviewValidationException(PreviewError.forbiddenCharacter);
     }
-    if (proposed.runes.length > 255) {
+    if (proposed.runes.length > _maxNameCodePoints) {
       throw const PreviewValidationException(PreviewError.proposedNameTooLong);
     }
     proposedNames.add(proposed);
@@ -116,6 +130,20 @@ FilenamePreview buildFilenamePreview({
     changes: List.unmodifiable(changes),
     collisionCount: collisionCount,
   );
+}
+
+const _maxNameCodePoints = 255;
+
+/// Counts the non-overlapping occurrences that [String.replaceAll] replaces,
+/// without allocating the replaced string.
+int _countMatches(String source, String pattern) {
+  var count = 0;
+  var start = source.indexOf(pattern);
+  while (start >= 0) {
+    count++;
+    start = source.indexOf(pattern, start + pattern.length);
+  }
+  return count;
 }
 
 (String, String) _splitFinalExtension(String name) {

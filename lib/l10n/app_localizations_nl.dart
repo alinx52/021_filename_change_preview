@@ -164,7 +164,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Bestandsnamen en regels staan alleen op dit scherm zolang de app geopend is. De app leest, hernoemt of bewaart nooit bestanden, leest het klembord niet uit zichzelf, houdt geen geschiedenis bij en heeft geen opslagtoestemming of account nodig; er wordt niets naar een server verzonden. De gekozen taal en weergave worden op dit apparaat bewaard. De standaard AdMob-banner onderaan het scherm is het enige deel van de app dat het netwerk gebruikt.';
+      'De laatste bestandsnamen, regels en het voorbeeld worden alleen op dit apparaat bewaard en hersteld wanneer je de app opnieuw opent; Invoer wissen verwijdert ze. De app leest, hernoemt of bewaart nooit bestanden, leest het klembord niet uit zichzelf en heeft geen opslagtoestemming of account nodig; de app zelf verzendt niets naar een server. Het voorbeeld verlaat de app alleen wanneer je op Resultaat kopiëren tikt, waarmee de tekst op het klembord komt, of op Resultaat delen, waarmee de tekst, inclusief bestandsnamen, wordt doorgegeven aan de app die je in het deelmenu van het systeem kiest; die app bepaalt daarna waar de tekst heen gaat.De gekozen taal en weergave worden ook op dit apparaat bewaard. De standaard AdMob-banner onderaan het scherm is het enige deel van de app dat het netwerk gebruikt.';
 
   @override
   String get adPrivacyOptions => 'Privacyopties voor advertenties';
@@ -172,4 +172,16 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'De privacyopties zijn niet beschikbaar. Probeer het later opnieuw.';
+
+  @override
+  String get copyResultTooltip => 'Resultaat kopiëren';
+
+  @override
+  String get shareResultTooltip => 'Resultaat delen';
+
+  @override
+  String get resultCopied => 'Resultaat gekopieerd';
+
+  @override
+  String get tryExample => 'Voorbeeld proberen';
 }

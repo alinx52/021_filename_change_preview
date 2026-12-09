@@ -165,7 +165,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpDataAndPrivacyContent =>
-      'Les noms de fichiers et les règles restent sur cet écran uniquement pendant que l\'application est ouverte. L\'application ne lit, ne renomme ni n\'enregistre aucun fichier, ne lit pas le presse-papiers d\'elle-même, ne conserve aucun historique et ne demande ni autorisation de stockage ni compte ; rien n\'est envoyé à un serveur. La langue et l\'apparence choisies sont enregistrées sur cet appareil. La bannière AdMob standard en bas de l\'écran est la seule partie de l\'application qui utilise le réseau.';
+      'Les derniers noms de fichiers, règles et aperçu sont enregistrés uniquement sur cet appareil et restaurés à la prochaine ouverture de l\'application ; Effacer la saisie les supprime. L\'application ne lit, ne renomme ni n\'enregistre aucun fichier, ne lit pas le presse-papiers d\'elle-même et ne demande ni autorisation de stockage ni compte ; l\'application elle-même n\'envoie rien à un serveur. L\'aperçu ne quitte l\'application que lorsque vous touchez Copier le résultat, qui place son texte dans le presse-papiers, ou Partager le résultat, qui transmet son texte, noms de fichiers compris, à l\'application choisie dans le menu de partage du système ; cette application décide ensuite où va le texte.La langue et l\'apparence choisies sont aussi enregistrées sur cet appareil. La bannière AdMob standard en bas de l\'écran est la seule partie de l\'application qui utilise le réseau.';
 
   @override
   String get adPrivacyOptions => 'Confidentialité des publicités';
@@ -173,4 +173,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get adPrivacyError =>
       'Les options de confidentialité sont indisponibles. Réessayez plus tard.';
+
+  @override
+  String get copyResultTooltip => 'Copier le résultat';
+
+  @override
+  String get shareResultTooltip => 'Partager le résultat';
+
+  @override
+  String get resultCopied => 'Résultat copié';
+
+  @override
+  String get tryExample => 'Essayer l’exemple';
 }
